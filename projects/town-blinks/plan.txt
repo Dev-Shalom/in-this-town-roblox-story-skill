@@ -1,0 +1,32 @@
+fireStreet hero angryTalk deny 13 | 4 fireStreet hero smug look 9
+fireStreet teacher eyesClosedTalk rest 7 | 1 fireStreet driver eyesClosedTalk rest 7 | 2 fireStreet baby eyesClosedTalk rest 7
+fireStreet teacher dotSmile nod 11 | 2 fireStreet driver dotSmile look 11 | 4 fireStreet mother dotSmile hold 12
+fireStreet hero deny deny 10
+waterStreet hero smug pointUp 13
+fireStreet hero worried look 17 | 5 fireStreet bg1 eyesClosedTalk rest 12
+fireStreet hero worried pointUp 9
+fireStreet hero bigHappy offer 10
+fireStreet hero smug walk 12
+fireStreet hero bigHappy cheerLoop 8
+fireStreet oldwoman worried reachForward 13
+fireStreet oldwoman worried plead 9 | 2 fireStreet statue1 blank rest 12 | 7 fireStreet hero stunned recoil 8
+fireStreet hero laugh shrugOut 9
+fireStreet hero deadpan deny 8
+fireStreet hero worried look 16
+fireStreet hero blank look 15
+fireStreet bg2 eyesClosedTalk rest 7
+fireStreet hero stunned look 15
+fireStreet hero hollowShock recoil 8
+fireStreet statue1 blank rest 15
+fireStreet statue1 blank rest 12
+fireStreet hero scream recoil 11
+fireStreet hero nervous look 8
+fireStreet hero stunned look 15
+fireStreet bg3 dotSmile shrugOut 11
+fireStreet hero worried pointUp 11
+fireStreet hero worried look 16 | 5 fireStreet statue2 blank rest 14
+fireStreet statue3 blank rest 13
+kitchen hero worried look 11 | 4 kitchen hero hollowShock look 8
+fireStreet statue1 blank rest 12
+fireStreet statue1 deadpan rest 8
+kitchen hero deadpan deny 8

@@ -1,0 +1,5290 @@
+{
+ "width": 540,
+ "height": 960,
+ "names": [],
+ "sfx": [
+  "Blink"
+ ],
+ "endHoldFrames": 32,
+ "shots": [
+  {
+   "id": "02_in_this_town",
+   "cue": 0,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -2.5,
+      -4
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      1.8,
+      -7
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    },
+    {
+     "character": "mother",
+     "pos": [
+      -5.2,
+      -9
+     ],
+     "yaw": 12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ]
+    },
+    {
+     "character": "baby",
+     "pos": [
+      -4.35,
+      -8.4
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.55,
+     "elevation": 2.1
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.57,
+       6.3,
+       13.62
+      ],
+      "target": [
+       -2.2,
+       3.9,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.13,
+       5.58,
+       11.56
+      ],
+      "target": [
+       -2.2,
+       3.9,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -12
+    ],
+    "extent": 45
+   }
+  },
+  {
+   "id": "03_nobody_blinks",
+   "cue": 4,
+   "set": "waterStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.2,
+      -2
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "bg3",
+     "pos": [
+      2.4,
+      -5.5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    },
+    {
+     "character": "bg4",
+     "pos": [
+      -4.4,
+      -7
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.03,
+       4.7,
+       9.35
+      ],
+      "target": [
+       -1.2,
+       4.1,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.41,
+       4.52,
+       7.88
+      ],
+      "target": [
+       -1.2,
+       4.1,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ]
+  },
+  {
+   "id": "04_blink_teacher",
+   "cue": 9,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -1.4,
+      -2
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 3,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "bg1",
+     "pos": [
+      2.0,
+      -6.5
+     ],
+     "yaw": -16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.23,
+       5.2,
+       5.71
+      ],
+      "target": [
+       -1.4,
+       4.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.78,
+       5.02,
+       4.84
+      ],
+      "target": [
+       -1.4,
+       4.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 2,
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "05_blink_driver",
+   "cue": 10,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "driver",
+     "pos": [
+      -1.4,
+      -2
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 3,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "bg2",
+     "pos": [
+      2.0,
+      -6.5
+     ],
+     "yaw": -16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.57,
+       5.2,
+       5.71
+      ],
+      "target": [
+       -1.4,
+       4.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.83,
+       5.02,
+       4.71
+      ],
+      "target": [
+       -1.4,
+       4.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 2,
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "06_blink_baby",
+   "cue": 11,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "baby",
+     "pos": [
+      -1.4,
+      -2
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "f": 3,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.62,
+     "elevation": 1.9
+    },
+    {
+     "character": "mother",
+     "pos": [
+      -3.1,
+      -2.6
+     ],
+     "yaw": 22,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.23,
+       5.0,
+       5.71
+      ],
+      "target": [
+       -1.4,
+       4.4,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.78,
+       4.82,
+       4.84
+      ],
+      "target": [
+       -1.4,
+       4.4,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 2,
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "07_teacher",
+   "cue": 12,
+   "set": "tabletPlaza",
+   "look": "DAY_COOL",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -1.6,
+      -3
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 13,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "nod"
+      }
+     ]
+    },
+    {
+     "character": "bg1",
+     "pos": [
+      1.6,
+      -5
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    },
+    {
+     "character": "bg3",
+     "pos": [
+      -4.2,
+      -6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "wave"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.51,
+       4.65,
+       8.61
+      ],
+      "target": [
+       -1.6,
+       4.05,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.36,
+       4.47,
+       7.31
+      ],
+      "target": [
+       -1.6,
+       4.05,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "08_driver",
+   "cue": 14,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "driver",
+     "pos": [
+      -2.0,
+      -3
+     ],
+     "yaw": -6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 15,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    },
+    {
+     "character": "hero",
+     "pos": [
+      1.7,
+      -5.5
+     ],
+     "yaw": -28,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "pointUp"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.11,
+       4.65,
+       8.61
+      ],
+      "target": [
+       -2.0,
+       4.05,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.47,
+       4.47,
+       7.09
+      ],
+      "target": [
+       -2.0,
+       4.05,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   }
+  },
+  {
+   "id": "09_baby",
+   "cue": 16,
+   "set": "waterStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "mother",
+     "pos": [
+      -2.2,
+      -3
+     ],
+     "yaw": 14,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ]
+    },
+    {
+     "character": "baby",
+     "pos": [
+      -1.25,
+      -2.35
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 19,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.62,
+     "elevation": 2.0
+    },
+    {
+     "character": "hero",
+     "pos": [
+      1.9,
+      -4.5
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "stunned"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.24,
+       4.6,
+       9.04
+      ],
+      "target": [
+       -1.7,
+       4.0,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.63,
+       4.42,
+       7.68
+      ],
+      "target": [
+       -1.7,
+       4.0,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10_never_together",
+   "cue": 20,
+   "set": "fireStreet",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.4,
+      -2.5
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      1.9,
+      -5
+     ],
+     "yaw": -18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "driver",
+     "pos": [
+      -4.5,
+      -6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "bg4",
+     "pos": [
+      0.4,
+      -8.5
+     ],
+     "yaw": -6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.48,
+       4.65,
+       10.37
+      ],
+      "target": [
+       -1.4,
+       4.05,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.45,
+       4.47,
+       8.84
+      ],
+      "target": [
+       -1.4,
+       4.05,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.35
+    }
+   }
+  },
+  {
+   "id": "11_once_a_year",
+   "cue": 23,
+   "set": "fireCourtyard",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.6,
+      -2
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "pointUp"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      3.4,
+      -9
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      -5.6,
+      -11
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.28,
+       5.2,
+       11.21
+      ],
+      "target": [
+       -1.6,
+       4.0,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.18,
+       4.84,
+       9.64
+      ],
+      "target": [
+       -1.6,
+       4.0,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        3.4,
+        0.5,
+        -9
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -5.6,
+        0.5,
+        -11
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "12_sunset_town",
+   "cue": 27,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -2.6,
+      -3
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      0.8,
+      -6
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "mother",
+     "pos": [
+      -5.4,
+      -7
+     ],
+     "yaw": 14,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ]
+    },
+    {
+     "character": "baby",
+     "pos": [
+      -4.55,
+      -6.4
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.55,
+     "elevation": 2.1
+    },
+    {
+     "character": "bg2",
+     "pos": [
+      3.2,
+      -9
+     ],
+     "yaw": -16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.58,
+       6.7,
+       14.68
+      ],
+      "target": [
+       -2.0,
+       3.9,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.11,
+       5.86,
+       12.47
+      ],
+      "target": [
+       -2.0,
+       3.9,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -12
+    ],
+    "extent": 48
+   }
+  },
+  {
+   "id": "13_closes_eyes",
+   "cue": 32,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -3.4,
+      -3
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "driver",
+     "pos": [
+      -0.6,
+      -3.6
+     ],
+     "yaw": -4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "mother",
+     "pos": [
+      2.2,
+      -4.2
+     ],
+     "yaw": -14,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "baby",
+     "pos": [
+      3.05,
+      -3.6
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.55,
+     "blink": false,
+     "elevation": 2.1
+    },
+    {
+     "character": "bg1",
+     "pos": [
+      -5.6,
+      -6
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.54,
+       5.0,
+       10.8
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.08,
+       4.7,
+       8.95
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   }
+  },
+  {
+   "id": "14_three_seconds",
+   "cue": 35,
+   "set": "tabletPlaza",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2.5
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "pointUp"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      3.2,
+      -8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.33,
+       4.7,
+       8.85
+      ],
+      "target": [
+       -1.5,
+       4.1,
+       -2.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.49,
+       4.52,
+       7.57
+      ],
+      "target": [
+       -1.5,
+       4.1,
+       -2.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        3.2,
+        0.5,
+        -8
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "15_camera",
+   "cue": 38,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -2.2,
+      -3
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "offer"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "bg3",
+     "pos": [
+      2.4,
+      -6
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "wave"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.22,
+       4.6,
+       8.71
+      ],
+      "target": [
+       -1.4,
+       4.0,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.28,
+       4.42,
+       7.43
+      ],
+      "target": [
+       -1.4,
+       4.0,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -0.55,
+        3.55,
+        -2.2
+       ],
+       "size": [
+        1.15,
+        0.8,
+        0.7
+       ],
+       "color": "#141826"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -0.55,
+        3.55,
+        -1.65
+       ],
+       "size": [
+        0.34,
+        0.55
+       ],
+       "color": "#2e3a52",
+       "rotX": 90
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -0.55,
+        1.55,
+        -2.2
+       ],
+       "size": [
+        0.09,
+        3.1
+       ],
+       "color": "#3a3f4a"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 10,
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "16_catch_it",
+   "cue": 43,
+   "set": "fireCourtyard",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -3.5,
+      -8
+     ],
+     "yaw": 24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ],
+     "talk": true,
+     "to": [
+      -0.8,
+      -2.5
+     ]
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      3.6,
+      -10
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      -6.0,
+      -12
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "bg4",
+     "pos": [
+      2.0,
+      -5
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.48,
+       5.5,
+       11.17
+      ],
+      "target": [
+       -1.8,
+       3.9,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.23,
+       5.02,
+       9.38
+      ],
+      "target": [
+       -1.8,
+       3.9,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        3.6,
+        0.5,
+        -10
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -6.0,
+        0.5,
+        -12
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "17_views",
+   "cue": 49,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "cheerLoop"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "bg1",
+     "pos": [
+      1.8,
+      -5
+     ],
+     "yaw": -18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "cheerLoop"
+      }
+     ]
+    },
+    {
+     "character": "bg2",
+     "pos": [
+      -4.4,
+      -6
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "armsUp"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.67,
+       5.05,
+       6.32
+      ],
+      "target": [
+       -1.5,
+       4.45,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.97,
+       4.87,
+       5.24
+      ],
+      "target": [
+       -1.5,
+       4.45,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 18,
+     "area": [
+      -8,
+      -42,
+      6,
+      -22
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.45,
+     "bothWays": true,
+     "seed": 7
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.65
+    }
+   },
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "at": 4,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "18_grabbed",
+   "cue": 52,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "oldwoman",
+     "pos": [
+      -3.3,
+      -2.8
+     ],
+     "yaw": 38,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "reachForward"
+      }
+     ]
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -0.7,
+      -2.4
+     ],
+     "yaw": -26,
+     "faces": [
+      {
+       "f": 0,
+       "v": "stunned"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "bg3",
+     "pos": [
+      2.4,
+      -7
+     ],
+     "yaw": -16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.01,
+       4.6,
+       9.74
+      ],
+      "target": [
+       -2.0,
+       4.0,
+       -2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.9,
+       4.42,
+       8.35
+      ],
+      "target": [
+       -2.0,
+       4.0,
+       -2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.65
+    }
+   }
+  },
+  {
+   "id": "19_whisper",
+   "cue": 58,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "oldwoman",
+     "pos": [
+      -2.6,
+      -2.2
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "plead"
+      }
+     ]
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -0.2,
+      -2.8
+     ],
+     "yaw": -34,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.46,
+       5.15,
+       5.44
+      ],
+      "target": [
+       -1.9,
+       4.55,
+       -2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.23,
+       4.97,
+       4.64
+      ],
+      "target": [
+       -1.9,
+       4.55,
+       -2.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.7
+    }
+   }
+  },
+  {
+   "id": "20_whatever_moves",
+   "cue": 60,
+   "set": "fireCourtyard",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "statue1",
+     "pos": [
+      -1.8,
+      -4
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      2.6,
+      -9
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -4.6,
+      -1.5
+     ],
+     "yaw": 42,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.08,
+       5.6,
+       10.06
+      ],
+      "target": [
+       -0.6,
+       4.2,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.84,
+       5.18,
+       8.42
+      ],
+      "target": [
+       -0.6,
+       4.2,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.8,
+        0.5,
+        -4
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        2.6,
+        0.5,
+        -9
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 50
+   },
+   "sfx": [
+    {
+     "type": "riser",
+     "at": 0,
+     "gain": -10,
+     "lead": 1.2
+    }
+   ]
+  },
+  {
+   "id": "21_stays_moved",
+   "cue": 65,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.4,
+      -2
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "oldwoman",
+     "pos": [
+      -4.0,
+      -4.5
+     ],
+     "yaw": 26,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.52,
+       5.15,
+       5.92
+      ],
+      "target": [
+       -1.4,
+       4.55,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.8,
+       4.97,
+       4.9
+      ],
+      "target": [
+       -1.4,
+       4.55,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.7
+    }
+   }
+  },
+  {
+   "id": "22_laughed",
+   "cue": 67,
+   "set": "waterStreet",
+   "look": "DUSK_MAGENTA",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2.2
+     ],
+     "yaw": -6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "shrugOut"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "oldwoman",
+     "pos": [
+      1.9,
+      -4.5
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.28,
+       4.7,
+       8.86
+      ],
+      "target": [
+       -1.5,
+       4.1,
+       -2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.52,
+       4.52,
+       7.61
+      ],
+      "target": [
+       -1.5,
+       4.1,
+       -2.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "23_big_mistake",
+   "cue": 69,
+   "set": "waterStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ],
+     "talk": true,
+     "blink": false
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      2.8,
+      -8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.48,
+       5.1,
+       6.14
+      ],
+      "target": [
+       -1.5,
+       4.5,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.79,
+       4.92,
+       5.1
+      ],
+      "target": [
+       -1.5,
+       4.5,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        2.8,
+        0.5,
+        -8
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "24_sun_dropped",
+   "cue": 71,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -3.2,
+      -4
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      2.8,
+      -10
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      -6.4,
+      -13
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      0.6,
+      -7
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.37,
+       6.9,
+       14.58
+      ],
+      "target": [
+       -1.8,
+       3.9,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.78,
+       6.0,
+       12.3
+      ],
+      "target": [
+       -1.8,
+       3.9,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        2.8,
+        0.5,
+        -10
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -6.4,
+        0.5,
+        -13
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.85
+    }
+   },
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -12
+    ],
+    "extent": 52
+   }
+  },
+  {
+   "id": "25_street_quiet",
+   "cue": 74,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.6,
+      -3
+     ],
+     "yaw": 8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "driver",
+     "pos": [
+      2.2,
+      -6.5
+     ],
+     "yaw": -14,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    },
+    {
+     "character": "bg1",
+     "pos": [
+      -4.8,
+      -7.5
+     ],
+     "yaw": 16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.99,
+       5.9,
+       12.78
+      ],
+      "target": [
+       -1.2,
+       3.9,
+       -4.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.56,
+       5.3,
+       10.53
+      ],
+      "target": [
+       -1.2,
+       3.9,
+       -4.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 48
+   }
+  },
+  {
+   "id": "26_blink",
+   "cue": 78,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "bg4",
+     "pos": [
+      1.9,
+      -6
+     ],
+     "yaw": -16,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.49,
+       5.2,
+       5.73
+      ],
+      "target": [
+       -1.5,
+       4.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.02,
+       5.02,
+       4.85
+      ],
+      "target": [
+       -1.5,
+       4.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.85
+    }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 1,
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "27_every_eye_closed",
+   "cue": 79,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -4.6,
+      -4
+     ],
+     "yaw": 12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "driver",
+     "pos": [
+      -2.2,
+      -4.6
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "mother",
+     "pos": [
+      0.4,
+      -4.4
+     ],
+     "yaw": -6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "baby",
+     "pos": [
+      1.25,
+      -3.8
+     ],
+     "yaw": -4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.55,
+     "blink": false,
+     "elevation": 2.1
+    },
+    {
+     "character": "oldwoman",
+     "pos": [
+      3.0,
+      -5.2
+     ],
+     "yaw": -14,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -0.9,
+      -1.2
+     ],
+     "yaw": 178,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.75,
+       5.2,
+       11.62
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.25,
+       4.84,
+       9.83
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.85
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -8
+    ],
+    "extent": 42
+   }
+  },
+  {
+   "id": "28_except_mine",
+   "cue": 84,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "talk": true,
+     "blink": false
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      2.0,
+      -5.5
+     ],
+     "yaw": -18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.52,
+       5.2,
+       5.83
+      ],
+      "target": [
+       -1.5,
+       4.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.81,
+       5.02,
+       4.83
+      ],
+      "target": [
+       -1.5,
+       4.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.85
+    }
+   },
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "at": 0,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "29_statues_moved",
+   "cue": 86,
+   "set": "fireCourtyard",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.2,
+      -0.5
+     ],
+     "yaw": 176,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "blink": false
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      -3.6,
+      -9
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      0.4,
+      -11
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.42,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      4.0,
+      -9
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       5.7,
+       11.44
+      ],
+      "target": [
+       -0.6,
+       4.1,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.29,
+       5.22,
+       9.4
+      ],
+      "target": [
+       -0.6,
+       4.1,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -3.6,
+        0.5,
+        -9
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.4,
+        0.5,
+        -11
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.0,
+        0.5,
+        -9
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 52
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "30_slow_heavy_turning",
+   "cue": 91,
+   "set": "fireCourtyard",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "statue2",
+     "pos": [
+      -1.6,
+      -5.5
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.45,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      2.8,
+      -9.5
+     ],
+     "yaw": -12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -4.4,
+      -1.8
+     ],
+     "yaw": 48,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.09,
+       4.7,
+       7.4
+      ],
+      "target": [
+       -0.9,
+       4.3,
+       -5.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.39,
+       4.58,
+       5.74
+      ],
+      "target": [
+       -0.9,
+       4.3,
+       -5.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.6,
+        0.5,
+        -5.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        2.8,
+        0.5,
+        -9.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 50
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0,
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "31_facing_me",
+   "cue": 94,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.6,
+      -1.6
+     ],
+     "yaw": 6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "armsUp"
+      }
+     ],
+     "talk": true,
+     "blink": false
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      -4.6,
+      -8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      -0.6,
+      -9.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.42,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      3.2,
+      -8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.75,
+       5.4,
+       10.92
+      ],
+      "target": [
+       -1.2,
+       4.2,
+       -4.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.37,
+       5.04,
+       8.97
+      ],
+      "target": [
+       -1.2,
+       4.2,
+       -4.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -4.6,
+        0.5,
+        -8
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.6,
+        0.5,
+        -9.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        3.2,
+        0.5,
+        -8
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.9
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -10
+    ],
+    "extent": 48
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "32_forever",
+   "cue": 99,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -2.2,
+      -2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "plead"
+      }
+     ],
+     "talk": true,
+     "blink": false
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      1.6,
+      -6.5
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.5,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.49,
+       5.15,
+       6.71
+      ],
+      "target": [
+       -1.4,
+       4.55,
+       -2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.23,
+       4.97,
+       5.68
+      ],
+      "target": [
+       -1.4,
+       4.55,
+       -2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        1.6,
+        0.5,
+        -6.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.9
+    }
+   }
+  },
+  {
+   "id": "33_opened_eyes",
+   "cue": 104,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "teacher",
+     "pos": [
+      -4.4,
+      -4
+     ],
+     "yaw": 12,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "nod"
+      }
+     ]
+    },
+    {
+     "character": "driver",
+     "pos": [
+      -2.0,
+      -4.6
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ]
+    },
+    {
+     "character": "mother",
+     "pos": [
+      0.6,
+      -4.4
+     ],
+     "yaw": -6,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "hold"
+      }
+     ]
+    },
+    {
+     "character": "baby",
+     "pos": [
+      1.45,
+      -3.8
+     ],
+     "yaw": -4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 0.55,
+     "elevation": 2.1
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -0.9,
+      -1.2
+     ],
+     "yaw": 172,
+     "faces": [
+      {
+       "f": 0,
+       "v": "stunned"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.35,
+       5.2,
+       11.62
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.97,
+       4.84,
+       9.67
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.9
+    }
+   },
+   "shadow": {
+    "focus": [
+     -1,
+     0,
+     -8
+    ],
+    "extent": 42
+   }
+  },
+  {
+   "id": "34_nobody_remembered",
+   "cue": 109,
+   "set": "waterStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "bg1",
+     "pos": [
+      -3.2,
+      -3
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "shrugOut"
+      }
+     ]
+    },
+    {
+     "character": "bg2",
+     "pos": [
+      -0.4,
+      -4
+     ],
+     "yaw": -8,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    },
+    {
+     "character": "hero",
+     "pos": [
+      2.2,
+      -3
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "plead"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.08,
+       4.6,
+       9.97
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.15,
+       4.42,
+       8.44
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -3.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "35_nobody_noticed",
+   "cue": 111,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -3.4,
+      -2.6
+     ],
+     "yaw": 34,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "pointUp"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      1.8,
+      -7.5
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "teacher",
+     "pos": [
+      -0.6,
+      -5
+     ],
+     "yaw": 82,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    },
+    {
+     "character": "driver",
+     "pos": [
+      3.6,
+      -4
+     ],
+     "yaw": -78,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "walk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       5.0,
+       10.69
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -4.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.01,
+       4.7,
+       8.98
+      ],
+      "target": [
+       -0.8,
+       4.0,
+       -4.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        1.8,
+        0.5,
+        -7.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.9
+    }
+   }
+  },
+  {
+   "id": "36_faces_my_house",
+   "cue": 113,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -3.6,
+      -2.2
+     ],
+     "yaw": 22,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    },
+    {
+     "character": "statue1",
+     "pos": [
+      -0.8,
+      -8.5
+     ],
+     "yaw": -24,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      2.6,
+      -10.5
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.42,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      5.4,
+      -8
+     ],
+     "yaw": -38,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.35,
+       5.8,
+       12.76
+      ],
+      "target": [
+       -0.6,
+       4.0,
+       -5.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.03,
+       5.26,
+       10.7
+      ],
+      "target": [
+       -0.6,
+       4.0,
+       -5.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -0.8,
+        0.5,
+        -8.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        2.6,
+        0.5,
+        -10.5
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        5.4,
+        0.5,
+        -8
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.95
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -10
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "37_every_single_one",
+   "cue": 122,
+   "set": "fireCourtyard",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "statue1",
+     "pos": [
+      -4.4,
+      -7
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue2",
+     "pos": [
+      -0.8,
+      -9
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.42,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "statue3",
+     "pos": [
+      2.8,
+      -7
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.3,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "hero",
+     "pos": [
+      -1.0,
+      -1.0
+     ],
+     "yaw": 178,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.06,
+       6.5,
+       13.53
+      ],
+      "target": [
+       -0.8,
+       4.7,
+       -5.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.66,
+       5.96,
+       12.77
+      ],
+      "target": [
+       -0.8,
+       4.7,
+       -5.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -4.4,
+        0.5,
+        -7
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.8,
+        0.5,
+        -9
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        2.8,
+        0.5,
+        -7
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -8
+    ],
+    "extent": 52
+   }
+  },
+  {
+   "id": "38_last_night_window",
+   "cue": 125,
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -5.5,
+      -3.2
+     ],
+     "yaw": -72,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "look"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.8,
+       4.6,
+       2.8
+      ],
+      "target": [
+       -5.0,
+       4.0,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.2,
+       4.5,
+       2.0
+      ],
+      "target": [
+       -5.2,
+       4.05,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "chairs": [],
+    "table": null
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     3,
+     -3
+    ],
+    "extent": 26
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8a94b8",
+      "ground": "#4a4038",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffd9a8",
+      "intensity": 1.35,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   }
+  },
+  {
+   "id": "39_looked_out",
+   "cue": 129,
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -6.2,
+      -3.2
+     ],
+     "yaw": -84,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.2,
+       4.6,
+       3.4
+      ],
+      "target": [
+       -5.8,
+       4.15,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.8,
+       4.55,
+       2.6
+      ],
+      "target": [
+       -5.9,
+       4.2,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "chairs": [],
+    "table": null
+   },
+   "shadow": {
+    "focus": [
+     -4,
+     3,
+     -3
+    ],
+    "extent": 26
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8a94b8",
+      "ground": "#4a4038",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffd9a8",
+      "intensity": 1.35,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   }
+  },
+  {
+   "id": "40_statue_closer",
+   "cue": 133,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "statue2",
+     "pos": [
+      -1.4,
+      -4.2
+     ],
+     "yaw": 4,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.55,
+     "blink": false,
+     "elevation": 1.0
+    },
+    {
+     "character": "hero",
+     "pos": [
+      2.6,
+      -7.5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "recoil"
+      }
+     ],
+     "size": 0.9,
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.74,
+       4.9,
+       7.78
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       -4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.12,
+       4.81,
+       6.36
+      ],
+      "target": [
+       -1.0,
+       4.6,
+       -4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.4,
+        0.5,
+        -4.2
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.95
+    }
+   },
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "at": 0,
+     "gain": -11
+    }
+   ]
+  },
+  {
+   "id": "41_blinked_back",
+   "cue": 137,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "actors": [
+    {
+     "character": "statue2",
+     "pos": [
+      -1.5,
+      -2.6
+     ],
+     "yaw": 2,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "f": 7,
+       "v": "deadpan"
+      },
+      {
+       "f": 22,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "rest"
+      }
+     ],
+     "size": 1.5,
+     "blink": false,
+     "elevation": 1.0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.81,
+       6.0,
+       8.88
+      ],
+      "target": [
+       -1.5,
+       5.5,
+       -2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5,
+       5.85,
+       7.52
+      ],
+      "target": [
+       -1.5,
+       5.5,
+       -2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.5,
+        0.5,
+        -2.6
+       ],
+       "size": [
+        2.8,
+        1.0,
+        2.8
+       ],
+       "color": "#4e555c"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "houses": {
+     "lit": 0.95
+    }
+   },
+   "sfx": [
+    {
+     "type": "click",
+     "word": 138,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "42_should_have_blinked",
+   "cue": 140,
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -3.2,
+      -3.4
+     ],
+     "yaw": 18,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 143,
+       "v": "deadpan"
+      }
+     ],
+     "clips": [
+      {
+       "at": 0,
+       "clip": "deny"
+      }
+     ],
+     "talk": true,
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.6,
+       4.7,
+       2.6
+      ],
+      "target": [
+       -3.4,
+       4.15,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.0,
+       4.6,
+       1.9
+      ],
+      "target": [
+       -3.5,
+       4.2,
+       -3.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "chairs": [],
+    "table": null
+   },
+   "shadow": {
+    "focus": [
+     -3,
+     3,
+     -3
+    ],
+    "extent": 26
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 143,
+     "gain": -8
+    }
+   ],
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8a94b8",
+      "ground": "#4a4038",
+      "intensity": 1.15
+     },
+     "key": {
+      "color": "#ffd9a8",
+      "intensity": 1.35,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   }
+  }
+ ]
+}
