@@ -22,11 +22,29 @@ No Blender. No Roblox Studio. No paid render farm.
 
 ---
 
+## 📥 Start here (you just bought this)
+
+1. **Download** the kit ZIP from the sales page right after payment. The download link works for 60 minutes. If it expires, go back to the sales page, tap "Already paid but did not get the download?", paste your Paystack payment reference, and a fresh link appears. You never pay twice.
+2. **Unzip** it. Mac: double click the ZIP. Windows: right click, Extract All. You get a folder called `in-this-town-roblox-story-skill`. That folder is your studio.
+3. **Open this README** inside the folder and follow the easy setup below for Mac or Windows. One setup command installs the free tools for you.
+4. **Give the whole folder to your AI** (Claude, ChatGPT, Antigravity, Cursor, Gemini) and paste the starter prompt from the "Use with any AI" section below. Tell it your story, approve the storyboard, render.
+
 ## 🔒 Private access
 
-This is a **private repository**. Access is granted after purchase — you are invited as a collaborator and can then clone, set up, and generate unlimited videos on your own machine. Please do not redistribute the package.
+This kit is delivered as a **ZIP download after purchase**. That ZIP is the full kit, everything you need to set up and generate unlimited videos on your own machine. A private GitHub repo invite is optional and arranged by hand after purchase if you ask for it. Please do not redistribute the package.
 
 ---
+
+
+## Story-matched places, faces and lip sync
+
+Eight reusable story places ship in the studio: rainy night bus stop, school gate, classroom, bedroom, shop street and market, hospital corridor, playground and church hall. Each has signs, props and clues for the storyline, foreground and background depth, and day, dusk, night or rain variants. Five town lighting looks cover day, dusk, night, rain and warm interiors.
+
+Faces include happy, scared, shocked, sad, angry, confused, sleeping and evil smile, with brows, blink and look direction. Word-timed lip sync moves only the speaker mouth, opening and closing with each word shape and loudness. Movements include point, wave, head shake, nod, turn, hug, fall, jump, knock, carry bag, open door, sweep, chat gestures, walk and run.
+
+The directing system uses a curiosity loop: an impossible hook with personal danger, a partial answer every few seconds that opens a bigger question, a turn, a twist that changes what earlier clues meant, and a final callback. Twenty starter hooks with loop maps are included in CREATOR-FORMAT.md.
+
+![Story places proof](docs/preview/story-places-proof.jpg)
 
 ## ✨ What it creates
 

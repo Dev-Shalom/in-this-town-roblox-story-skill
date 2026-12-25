@@ -1,6 +1,9 @@
 // Animation clips as keyframe data (degrees, frames at 30 fps) and a seekable evaluator.
 // Conventions: shoulderPitch 0 = arm down, 90 = forward, 180 = up; shoulderRoll 0 = against body, 90 = straight out;
-// hipPitch + = leg forward; headYaw + = to the left of the character; headPitch + = down; torsoPitch + = lean forward.
+// shoulderYaw swings a raised arm sideways (+ = hand toward +X, across the body for the right arm);
+// hipPitch + = leg forward; hipRoll + = leg splayed outward; headYaw + = to the left of the character;
+// headPitch + = down; torsoPitch + = lean forward (pivots at the feet: +90 = face-down, -90 = on the back);
+// torsoYaw + = whole body turns left inside its heading; torsoRoll + = side lean; rootX/Y/Z = studs offset.
 // Timings measured on the reference (reconstruction report D, section 8); rig-space angles are estimates.
 import { evalTrack, Key } from "../core/ease";
 import { Registry } from "../core/registry";
@@ -78,3 +81,169 @@ clips.add("hold",{tracks:{...both("shoulderPitch",track(66,78,72)),headPitch:tra
 clips.add("knock",{loop:true,period:28,tracks:{"R.shoulderPitch":track(75,115,75,115,75),"L.shoulderPitch":track(100,90,100,90,100)}});
 clips.add("offer",{tracks:{"R.shoulderPitch":track(22,74,89,85),headPitch:track(0,9,0)}});
 clips.add("hug",{tracks:{...both("shoulderPitch",track(38,74,84)),headRoll:track(0,11,16),headPitch:track(0,14,16)}});
+
+// ---- everyday movements -----------------------------------------------------------------------------------
+// Non-looping clips hold their last pose (layer a later clip, e.g. rest/stand, to come back). Looping clips
+// (run, sweep, chatGesture, carryBag sway) wrap on their period. All angles degrees, frames at 30 fps.
+const K = (f: number, v: number, ease?: Key["ease"]): Key => ({ f, v, ease });
+
+/** point straight ahead (right arm) with two jab pulses; pair with a face/talk for "look, there!" */
+clips.add("point", {
+  tracks: {
+    "R.shoulderPitch": [K(0, 0), K(4, 92, "snap"), K(7, 88, "sine"), K(10, 96, "sine"), K(13, 89, "sine"), K(16, 95, "sine"), K(30, 92), K(36, 0, "sine")],
+    "R.shoulderRoll": [K(0, 0), K(4, 6, "snap"), K(30, 6), K(36, 0, "sine")],
+    "L.shoulderPitch": [K(0, 0), K(4, -14, "sine"), K(30, -14), K(36, 0, "sine")],
+    torsoYaw: [K(0, 0), K(4, -12, "sine"), K(30, -12), K(36, 0, "sine")],
+    headYaw: [K(0, 0), K(4, 10, "sine"), K(30, 10), K(36, 0, "sine")],
+  },
+});
+/** shake the head "no" (alias of deny, kept under both names) */
+clips.add("headShake", clips.get("deny"));
+/** turn right around (180 degrees) and stay facing the new way; spin goes the full 360 */
+clips.add("turn", {
+  tracks: {
+    torsoYaw: [K(0, 0), K(5, -18, "sine"), K(16, 180, "smooth"), K(20, 172, "sine"), K(24, 180, "sine")],
+    rootY: [K(0, 0), K(5, -0.08, "sine"), K(10, 0.14, "sine"), K(16, 0, "sine")],
+    ...both("shoulderRoll", [K(0, 0), K(8, 26, "sine"), K(16, 8, "sine"), K(22, 0, "sine")]),
+    "L.hipPitch": [K(0, 0), K(8, 24, "sine"), K(16, 0, "sine")],
+    "R.hipPitch": [K(0, 0), K(8, -24, "sine"), K(16, 0, "sine")],
+  },
+});
+clips.add("turnAround", clips.get("turn"));
+clips.add("spin", {
+  tracks: {
+    torsoYaw: [K(0, 0), K(6, -24, "sine"), K(24, 360, "smooth")],
+    rootY: [K(0, 0), K(6, -0.1, "sine"), K(13, 0.3, "sine"), K(20, 0, "sine"), K(24, -0.06, "sine"), K(28, 0, "sine")],
+    ...both("shoulderRoll", [K(0, 0), K(8, 70, "sine"), K(20, 70), K(27, 0, "sine")]),
+  },
+});
+/** fall flat on the face (arms throw out to catch, body lands with a small bounce, stays down) */
+clips.add("fall", {
+  tracks: {
+    torsoPitch: [K(0, 0), K(5, -7, "sine"), K(13, 90, "easeInQuad"), K(16, 85, "sine"), K(19, 88.5, "sine"), K(23, 87.5, "sine")],
+    rootY: [K(0, 0), K(13, 0.55, "easeInQuad"), K(16, 0.48, "sine"), K(19, 0.55, "sine")],
+    ...both("shoulderPitch", [K(0, 0), K(6, 130, "snap"), K(13, 95, "sine"), K(20, 80, "sine")]),
+    ...both("shoulderRoll", [K(0, 0), K(8, 42, "sine"), K(20, 30, "sine")]),
+    headPitch: [K(0, 0), K(8, -22, "sine"), K(16, -8, "sine")],
+    "L.hipPitch": [K(0, 0), K(10, 16, "sine"), K(18, 4, "sine")],
+    "R.hipPitch": [K(0, 0), K(10, -12, "sine"), K(18, -3, "sine")],
+  },
+});
+/** fall flat on the back */
+clips.add("fallBack", {
+  tracks: {
+    torsoPitch: [K(0, 0), K(5, 8, "sine"), K(13, -90, "easeInQuad"), K(16, -85, "sine"), K(19, -88.5, "sine"), K(23, -87.5, "sine")],
+    rootY: [K(0, 0), K(13, 0.55, "easeInQuad"), K(16, 0.48, "sine"), K(19, 0.55, "sine")],
+    ...both("shoulderPitch", [K(0, 0), K(6, 150, "snap"), K(14, 40, "sine"), K(20, 18, "sine")]),
+    ...both("shoulderRoll", [K(0, 0), K(8, 55, "sine"), K(20, 38, "sine")]),
+    headPitch: [K(0, 0), K(8, 18, "sine"), K(16, 6, "sine")],
+    ...both("hipPitch", [K(0, 0), K(10, 26, "sine"), K(18, 6, "sine")]),
+  },
+});
+/** one jump: crouch, up with arms thrown, land soft, recover to standing */
+clips.add("jump", {
+  tracks: {
+    rootY: [K(0, 0), K(5, -0.28, "sine"), K(8, 0.25, "snap"), K(13, 1.15, "sine"), K(18, 0.2, "easeInQuad"), K(20, -0.22, "sine"), K(26, 0, "sine")],
+    torsoPitch: [K(0, 0), K(5, 16, "sine"), K(11, -6, "sine"), K(20, 14, "sine"), K(26, 0, "sine")],
+    ...both("shoulderPitch", [K(0, 0), K(5, -32, "sine"), K(11, 168, "snap"), K(17, 150), K(21, 24, "sine"), K(26, 0, "sine")]),
+    ...both("shoulderRoll", [K(0, 0), K(11, 24, "sine"), K(21, 8, "sine"), K(26, 0, "sine")]),
+    "L.hipPitch": [K(0, 0), K(5, 24, "sine"), K(13, 34, "sine"), K(20, 20, "sine"), K(26, 0, "sine")],
+    "R.hipPitch": [K(0, 0), K(5, 24, "sine"), K(13, -26, "sine"), K(20, 20, "sine"), K(26, 0, "sine")],
+    headPitch: [K(0, 0), K(5, 12, "sine"), K(13, -12, "sine"), K(26, 0, "sine")],
+  },
+});
+/** carry a bag in the right hand: arm hangs a little out and stiff, swaying gently (layers over walk) */
+clips.add("carryBag", {
+  loop: true, period: 40,
+  tracks: {
+    "R.shoulderPitch": [K(0, -6), K(10, 4, "sine"), K(20, -6, "sine"), K(30, -14, "sine"), K(40, -6, "sine")],
+    "R.shoulderRoll": [K(0, 20), K(20, 24, "sine"), K(40, 20, "sine")],
+    "L.shoulderPitch": [K(0, 10), K(10, -12, "sine"), K(20, 10, "sine"), K(30, 26, "sine"), K(40, 10, "sine")],
+    torsoRoll: [K(0, -3), K(20, -5, "sine"), K(40, -3, "sine")],
+    headRoll: [K(0, 3), K(20, 5, "sine"), K(40, 3, "sine")],
+  },
+});
+/** reach for a handle, turn it, pull the door open while stepping back, let go */
+clips.add("openDoor", {
+  tracks: {
+    "R.shoulderPitch": [K(0, 0), K(8, 84, "smooth"), K(14, 84), K(17, 78, "sine"), K(28, 52, "smooth"), K(34, 40), K(42, 0, "sine")],
+    "R.shoulderYaw": [K(0, 0), K(8, 26, "smooth"), K(17, 26), K(28, 6, "smooth"), K(42, 0, "sine")],
+    "R.shoulderRoll": [K(0, 0), K(14, 10, "sine"), K(17, 22, "sine"), K(28, 14, "sine"), K(42, 0, "sine")],
+    torsoYaw: [K(0, 0), K(14, -8, "sine"), K(28, -26, "smooth"), K(42, -6, "sine")],
+    torsoPitch: [K(0, 0), K(8, 9, "sine"), K(28, -5, "sine"), K(42, 0, "sine")],
+    rootZ: [K(0, 0), K(17, 0), K(28, -0.55, "smooth"), K(42, -0.55)],
+    headYaw: [K(0, 0), K(8, -10, "sine"), K(28, 8, "sine"), K(42, 0, "sine")],
+    headPitch: [K(0, 0), K(8, 12, "sine"), K(28, 2, "sine"), K(42, 0, "sine")],
+  },
+});
+/** sweep the floor: bent over, both hands on the broom, pushing side to side (loop) */
+clips.add("sweep", {
+  loop: true, period: 32,
+  tracks: {
+    torsoPitch: [K(0, 24), K(16, 28, "sine"), K(32, 24, "sine")],
+    torsoYaw: [K(0, -16), K(16, 16, "sine"), K(32, -16, "sine")],
+    headPitch: [K(0, 26), K(16, 30, "sine"), K(32, 26, "sine")],
+    "R.shoulderPitch": [K(0, 38), K(16, 66, "sine"), K(32, 38, "sine")],
+    "R.shoulderYaw": [K(0, 34), K(16, 8, "sine"), K(32, 34, "sine")],
+    "L.shoulderPitch": [K(0, 72), K(16, 46, "sine"), K(32, 72, "sine")],
+    "L.shoulderYaw": [K(0, -6), K(16, -36, "sine"), K(32, -6, "sine")],
+    rootX: [K(0, -0.14), K(16, 0.14, "sine"), K(32, -0.14, "sine")],
+    "L.hipPitch": [K(0, 10), K(16, -6, "sine"), K(32, 10, "sine")],
+    "R.hipPitch": [K(0, -6), K(16, 10, "sine"), K(32, -6, "sine")],
+  },
+});
+/** talking-with-hands gesture (loop): right hand beats the points, left joins in, head nods and tilts.
+ *  Layer under talkWords; the mouth and this gesture share no channels. */
+clips.add("chatGesture", {
+  loop: true, period: 42,
+  tracks: {
+    "R.shoulderPitch": [K(0, 34), K(7, 72, "sine"), K(13, 44, "sine"), K(20, 78, "sine"), K(27, 40, "sine"), K(34, 62, "sine"), K(42, 34, "sine")],
+    "R.shoulderRoll": [K(0, 14), K(13, 30, "sine"), K(27, 10, "sine"), K(42, 14, "sine")],
+    "R.shoulderYaw": [K(0, 10), K(20, 26, "sine"), K(42, 10, "sine")],
+    "L.shoulderPitch": [K(0, 18), K(10, 8, "sine"), K(21, 52, "sine"), K(31, 14, "sine"), K(42, 18, "sine")],
+    "L.shoulderRoll": [K(0, 18), K(21, 34, "sine"), K(42, 18, "sine")],
+    headPitch: [K(0, 2), K(7, 9, "sine"), K(14, 0, "sine"), K(21, 8, "sine"), K(28, 1, "sine"), K(42, 2, "sine")],
+    headRoll: [K(0, 0), K(11, 7, "sine"), K(25, -6, "sine"), K(42, 0, "sine")],
+    torsoPitch: [K(0, 3), K(14, 7, "sine"), K(28, 2, "sine"), K(42, 3, "sine")],
+  },
+});
+/** proper run (loop): arms pump opposite the legs, body leans in, feet leave the ground between strides.
+ *  With a path, the loop advances with distance covered (see STRIDE in the reel program). */
+clips.add("run", {
+  loop: true, period: 12,
+  tracks: {
+    torsoPitch: [K(0, 17)],
+    headPitch: [K(0, -12)],
+    "L.shoulderPitch": [K(0, 62), K(6, -48, "sine"), K(12, 62, "sine")],
+    "R.shoulderPitch": [K(0, -48), K(6, 62, "sine"), K(12, -48, "sine")],
+    ...both("shoulderRoll", [K(0, 9)]),
+    "L.hipPitch": [K(0, -58), K(6, 68, "sine"), K(12, -58, "sine")],
+    "R.hipPitch": [K(0, 68), K(6, -58, "sine"), K(12, 68, "sine")],
+    rootY: [K(0, 0.1), K(3, 0.3, "sine"), K(6, 0.1, "sine"), K(9, 0.3, "sine"), K(12, 0.1, "sine")],
+  },
+});
+/** sit down (on a chair/bench about 1 stud high: hips drop, legs stick straight forward, hands rest forward) and stay seated */
+clips.add("sit", {
+  tracks: {
+    rootY: [K(0, 0), K(10, -1.05, "smooth")],
+    ...both("hipPitch", [K(0, 0), K(10, 88, "smooth")]),
+    ...both("hipRoll", [K(0, 0), K(10, 6, "sine")]),
+    torsoPitch: [K(0, 0), K(6, 14, "sine"), K(12, 4, "sine")],
+    ...both("shoulderPitch", [K(0, 0), K(6, 52, "sine"), K(12, 30, "sine")]),
+    ...both("shoulderRoll", [K(0, 0), K(12, 10, "sine")]),
+    headPitch: [K(0, 0), K(6, 10, "sine"), K(12, 2, "sine")],
+  },
+});
+/** lie down on the back to sleep and stay there (pair with the sleeping face); rootY lifts the body half-thickness off the floor */
+clips.add("sleepLie", {
+  tracks: {
+    torsoPitch: [K(0, 0), K(7, 10, "sine"), K(20, -88, "smooth")],
+    rootY: [K(0, 0), K(20, 0.55, "smooth")],
+    ...both("shoulderPitch", [K(0, 0), K(10, 46, "sine"), K(22, 12, "sine")]),
+    ...both("shoulderRoll", [K(0, 0), K(22, 26, "sine")]),
+    ...both("hipPitch", [K(0, 0), K(8, 30, "sine"), K(20, 2, "sine")]),
+    ...both("hipRoll", [K(0, 0), K(22, 7, "sine")]),
+    headPitch: [K(0, 0), K(20, 10, "sine")],
+    headRoll: [K(0, 0), K(22, 9, "sine")],
+  },
+});

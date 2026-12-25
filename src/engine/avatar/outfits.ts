@@ -1,6 +1,6 @@
 // Clothing is flat print on the boxes: canvas textures for the torso front, torso sides/back, sleeves and legs.
 import * as THREE from "three";
-import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
+import { drawFace, EXPRESSIONS, faceKey, getExpression, type FaceOpts } from "./faces";
 
 export type TorsoPrint =
   | { kind: "plain"; color: string }
@@ -127,7 +127,7 @@ export const legSide = (o: Outfit, skin: string) =>
  */
 export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =>
   tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
-    const spec = EXPRESSIONS[expression];
+    const spec = getExpression(expression); // resolves aliases (afraid -> scared, ...)
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
     // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin

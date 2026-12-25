@@ -97,19 +97,26 @@ export class Avatar {
     this.headMat.needsUpdate = true;
   }
 
-  /** apply a pose (degrees). Missing channels are 0 = rest. */
+  /**
+   * Apply a pose (degrees, root offsets in studs). Missing channels are 0 = rest.
+   * Channels: L/R.shoulderPitch/Roll/Yaw (yaw swings a raised arm sideways; + moves the hand toward +X,
+   * so for the right arm + is across the body), L/R.hipPitch/Roll (roll splays the leg outward),
+   * headPitch/Yaw/Roll, torsoPitch (lean; pivots at the feet, so +-90 lays the whole body down),
+   * torsoYaw (turns the whole body inside its root heading), torsoRoll (side lean / fall sideways),
+   * rootX/rootY/rootZ (offset inside the root, e.g. jump height, stepping back from a door).
+   */
   setPose(p: Pose) {
     const v = (k: string) => p[k] ?? 0;
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       const pitch = v(`${s}.shoulderPitch`), roll = v(`${s}.shoulderRoll`);
       // roll always opens the arm outward, whether it hangs down or points up
-      this.shoulder[s].rotation.set(-pitch * d2r, 0, sx * roll * d2r * (Math.tanh(3*Math.cos(pitch*d2r))));
-      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, 0);
+      this.shoulder[s].rotation.set(-pitch * d2r, v(`${s}.shoulderYaw`) * d2r, sx * roll * d2r * (Math.tanh(3*Math.cos(pitch*d2r))));
+      this.hip[s].rotation.set(-v(`${s}.hipPitch`) * d2r, 0, sx * v(`${s}.hipRoll`) * d2r);
     }
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
-    this.lean.rotation.x = v("torsoPitch") * d2r;
-    this.lean.position.y = v("rootY");
+    this.lean.rotation.set(v("torsoPitch") * d2r, v("torsoYaw") * d2r, v("torsoRoll") * d2r, "YXZ");
+    this.lean.position.set(v("rootX"), v("rootY"), v("rootZ"));
   }
 
   /** attachment point at the end of an arm (for held props and hand VFX) */

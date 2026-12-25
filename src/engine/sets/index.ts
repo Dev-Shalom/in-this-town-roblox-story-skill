@@ -53,3 +53,21 @@ sets.add("volcano", (scene, p, seed) => {
 
 import {borough} from "./borough";
 sets.add("borough",(scene,p)=>borough(scene,p) as Vfx[]);
+
+// Story places ("In This Town" everyday locations). Params are documented on each builder in storyPlaces.ts;
+// common ones: time (day|dusk|night|rain), signText, subText, accent, wall, roof, lit, rain, seed.
+// Builders apply their own defaults, so setParams only needs the overrides a shot wants.
+import {
+  buildBedroom, buildBusStopNight, buildChurchHall, buildClassroom, buildHospitalCorridor,
+  buildPlayground, buildSchoolGate, buildShopStreet,
+  type BedroomParams, type BusStopParams, type ChurchHallParams, type ClassroomParams,
+  type HospitalParams, type PlaygroundParams, type SchoolGateParams, type ShopStreetParams,
+} from "./storyPlaces";
+sets.add("busStopNight", (scene, p, seed) => buildBusStopNight(scene, p as BusStopParams, seed));
+sets.add("schoolGate", (scene, p, seed) => buildSchoolGate(scene, p as SchoolGateParams, seed));
+sets.add("classroom", (scene, p, seed) => buildClassroom(scene, p as ClassroomParams, seed));
+sets.add("bedroom", (scene, p, seed) => buildBedroom(scene, p as BedroomParams, seed));
+sets.add("shopStreet", (scene, p, seed) => buildShopStreet(scene, p as ShopStreetParams, seed));
+sets.add("hospitalCorridor", (scene, p, seed) => buildHospitalCorridor(scene, p as HospitalParams, seed));
+sets.add("playground", (scene, p, seed) => buildPlayground(scene, p as PlaygroundParams, seed));
+sets.add("churchHall", (scene, p, seed) => buildChurchHall(scene, p as ChurchHallParams, seed));

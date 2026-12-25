@@ -38,6 +38,54 @@ looks.add("PEACH_HIGHKEY", {"sky": {"top": "#f4c2a2", "horizon": "#fdeedd", "gra
 looks.add("DUSK_MAGENTA", {"sky": {"top": "#b784a3", "horizon": "#cd91aa", "gradientHeight": 0.5, "haze": "#cd91aa", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#cd91aa", "cloudCover": 0.15, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#b88aa2", "density": 0.003}, "lights": {"hemi": {"sky": "#b98aa8", "ground": "#3a1c22", "intensity": 0.8}, "key": {"color": "#ffb49a", "intensity": 1.2, "from": [0.6, 0.21, 0.6], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.3, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.1, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 0.95, 0.98], "gamma": 1, "vignette": 0}}});
 looks.add("INTERIOR_NEUTRAL", {"sky": {"top": "#cfd9e6", "horizon": "#e6ecf2", "gradientHeight": 0.5, "haze": "#e6ecf2", "hazeHeight": 0.03, "cloudLight": "#ffffff", "cloudDark": "#e6ecf2", "cloudCover": 0.0, "cloudScale": 1, "cloudSeed": 2}, "fog": {"color": "#d8d0c8", "density": 0.0005}, "lights": {"hemi": {"sky": "#cfc6bc", "ground": "#6b5a4c", "intensity": 0.9}, "key": {"color": "#fff0dc", "intensity": 2.5, "from": [-0.8, 0.64, 0.25], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.25, "radius": 0.6, "threshold": 1.0}, "ao": {"radius": 1.2, "intensity": 1.2}, "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.05, 1.0, 0.92], "gamma": 1, "vignette": 0}}});
 
+/** Town looks for the story-place sets (busStopNight, schoolGate, classroom, bedroom, shopStreet,
+ *  hospitalCorridor, playground, churchHall). Pair each set's `time` param with the matching look:
+ *  day->TOWN_DAY, dusk->TOWN_DUSK, night->TOWN_NIGHT, rain->TOWN_RAIN, interiors->INTERIOR_WARM.
+ *  Saturated colour is deliberate (no grey blank); bloom thresholds sit below the sets' glow colours
+ *  (lamp heads, lit windows, signs) so practicals halo without washing out faces. */
+
+/** TOWN_DAY: bright storybook morning — blue sky, warm hard sun, crisp shadows, gentle bloom. */
+looks.add("TOWN_DAY", {
+  sky: { top: "#4fa8e0", horizon: "#cdeffb", gradientHeight: 0.42, haze: "#eaf7ff", hazeHeight: 0.035, cloudLight: "#ffffff", cloudDark: "#b9d2e8", cloudCover: 0.32, cloudScale: 1.1, cloudSeed: 7 },
+  fog: { color: "#bcd9ee", density: 0.0032 },
+  lights: { hemi: { sky: "#dff0ff", ground: "#7a8a5e", intensity: 1.15 }, key: { color: "#fff1d6", intensity: 2.9, from: [-0.55, 0.95, 0.55], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.28, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.3, intensity: 0.85 }, grade: { saturation: 1.13, contrast: 1.03, lift: [0, 0, 0.004], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.07 } },
+});
+
+/** TOWN_DUSK: golden-hour town — orange horizon under violet, long warm key, lamps starting to bloom. */
+looks.add("TOWN_DUSK", {
+  sky: { top: "#4a3f7d", horizon: "#f28c5a", gradientHeight: 0.48, haze: "#ffb37a", hazeHeight: 0.045, cloudLight: "#ffd9b0", cloudDark: "#6a4a7d", cloudCover: 0.3, cloudScale: 1.15, cloudSeed: 11 },
+  fog: { color: "#c47a6e", density: 0.005 },
+  lights: { hemi: { sky: "#8a6aa8", ground: "#4a2f33", intensity: 0.85 }, key: { color: "#ffb37a", intensity: 2.0, from: [0.85, 0.32, 0.45], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.52, radius: 0.75, threshold: 0.82 }, ao: { radius: 1.4, intensity: 0.95 }, grade: { saturation: 1.16, contrast: 1.04, lift: [0.012, 0.002, 0.01], gain: [1.08, 0.99, 0.9], gamma: 1, vignette: 0.17 } },
+});
+
+/** TOWN_NIGHT: deep-blue night — moonlight key with shadows, warm practicals carry the frame, strong bloom. */
+looks.add("TOWN_NIGHT", {
+  sky: { top: "#060d24", horizon: "#1d2f57", gradientHeight: 0.5, haze: "#2a3f6e", hazeHeight: 0.04, cloudLight: "#33497d", cloudDark: "#0a142e", cloudCover: 0.28, cloudScale: 1, cloudSeed: 13 },
+  fog: { color: "#141f3a", density: 0.0068 },
+  lights: { hemi: { sky: "#3a4f82", ground: "#141a26", intensity: 0.62 }, key: { color: "#a8c4f0", intensity: 1.15, from: [0.45, 0.9, 0.35], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.78, radius: 0.85, threshold: 0.74 }, ao: { radius: 1.5, intensity: 1.05 }, grade: { saturation: 0.98, contrast: 1.07, lift: [0.002, 0.004, 0.016], gain: [0.97, 0.99, 1.06], gamma: 1, vignette: 0.26 } },
+});
+
+/** TOWN_RAIN: wet overcast — heavy cloud, close fog, weak soft key (shadows stay for grounding),
+ *  desaturated blue grade so lamp/window warmth and puddle streaks read against it. */
+looks.add("TOWN_RAIN", {
+  sky: { top: "#4d6076", horizon: "#8fa5ba", gradientHeight: 0.5, haze: "#a8bccc", hazeHeight: 0.05, cloudLight: "#c3d2de", cloudDark: "#54687e", cloudCover: 0.88, cloudScale: 1.3, cloudSeed: 17 },
+  fog: { color: "#72879c", density: 0.0135 },
+  lights: { hemi: { sky: "#a9bccd", ground: "#46525e", intensity: 1.2 }, key: { color: "#d7e4f2", intensity: 0.62, from: [0.25, 1, 0.5], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.5, radius: 0.8, threshold: 0.8 }, ao: { radius: 1.2, intensity: 0.9 }, grade: { saturation: 0.84, contrast: 0.97, lift: [0.004, 0.008, 0.018], gain: [0.96, 0.99, 1.05], gamma: 1, vignette: 0.2 } },
+});
+
+/** INTERIOR_WARM: lamplit room (classroom/bedroom/hospital/church) — cream bounce, warm key with
+ *  shadows, near-zero fog so the end wall stays readable, soft bloom on practicals and stained glass. */
+looks.add("INTERIOR_WARM", {
+  sky: { top: "#f2d8ae", horizon: "#fdeedd", gradientHeight: 0.5, haze: "#fdeedd", hazeHeight: 0.03, cloudLight: "#ffffff", cloudDark: "#f2d8ae", cloudCover: 0.1, cloudScale: 1, cloudSeed: 19 },
+  fog: { color: "#e8d8c2", density: 0.00045 },
+  lights: { hemi: { sky: "#ffe9d2", ground: "#7a5c42", intensity: 1.18 }, key: { color: "#ffdfae", intensity: 2.25, from: [-0.65, 0.8, 0.6], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.38, radius: 0.7, threshold: 0.88 }, ao: { radius: 1.25, intensity: 1.15 }, grade: { saturation: 1.09, contrast: 1.02, lift: [0.008, 0.003, 0], gain: [1.06, 1.0, 0.92], gamma: 1, vignette: 0.12 } },
+});
+
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
   scene.add(buildSky(look.sky));

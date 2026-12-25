@@ -17,14 +17,22 @@ export const actorSpec = z.object({
   size: z.number().optional(), elevation: z.number().optional(),
   pos: z.tuple([z.number(), z.number()]), // x, z on the ground
   yaw: z.number().optional(), // degrees; 0 faces +Z
-  /** clips layered in start order: a later clip overrides the channels it animates */
+  /** clips layered in start order: a later clip overrides the channels it animates; names validated against the clip registry at build (point, headShake, turn, fall, jump, carryBag, openDoor, sweep, chatGesture, run, sit, sleepLie, ...) */
   clips: z.array(z.object({ clip: z.string(), at: z.number() }).strict()).optional(),
-  /** face decal swaps: the expression shown from local frame f on */
+  /** face decal swaps: the expression shown from local frame f on (happy, scared, shocked, sad, angry, confused, sleeping, evilSmile, aliases like afraid/mad, plus older names) */
   faces: z.array(z.object({ f: z.number(), v: z.string() }).strict()).optional(),
   /** travel across the ground: positions at local frames (linear in between). Walk and run clips step in time with the distance covered */
   path: z.array(z.object({ f: z.number(), pos: z.tuple([z.number(), z.number()]) }).strict()).optional(),
-  /** local frame ranges in which this character is speaking: the mouth moves */
+  /** local frame ranges in which this character is speaking: the mouth moves (fallback when talkWords is absent;
+   *  pseudo-words with shut gaps are derived from the range, so it never cycles constantly) */
   talk: z.array(z.tuple([z.number(), z.number()])).optional(),
+  /** word-timed lip sync (preferred): one entry per spoken word, local frames f0..f1 (f1 exclusive).
+   *  The mouth shape is picked from the word's spelling (m/b/p shut, w/oo round, ee/s teeth, a wide...) and
+   *  amp (0..1, optional, estimated from the word when omitted) scales how wide it opens.
+   *  Only this actor's mouth moves; between words the expression's own mouth shows. Takes precedence over talk. */
+  talkWords: z.array(z.object({
+    f0: z.number(), f1: z.number(), word: z.string().optional(), amp: z.number().min(0).max(1).optional(),
+  }).strict().refine((w) => w.f1 > w.f0, { message: "talkWords: f1 must be after f0" })).optional(),
   /** where the eyes look, as an offset of the pupils (x: + = to the viewer's right, y: + = down; about -0.05..0.05) */
   look: z.tuple([z.number(), z.number()]).optional(),
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
@@ -63,5 +71,7 @@ export const shotSpec = z.object({
 export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(), height: z.number().int(), shots: z.array(shotSpec).min(1),
   /** the characters of this video (same format as cast.json); optional */
   cast: castFile.optional() }).strict();
+export type ActorSpec = z.infer<typeof actorSpec>;
+export type TalkWordSpec = NonNullable<ActorSpec["talkWords"]>[number];
 export type ShotSpec = z.infer<typeof shotSpec>;
 export type ShotsFile = z.infer<typeof shotsFile>;

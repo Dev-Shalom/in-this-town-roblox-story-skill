@@ -7,7 +7,7 @@ import { castFile } from "../../schema/cast";
 import { shotsFile, type ShotSpec } from "../../schema/shots";
 import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
-import { EXPRESSIONS } from "../avatar/faces";
+import { EXPRESSIONS, getExpression, talkRangeState, talkWordState, type TalkState } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
 import { programs, type Engine, type Stage } from "../Engine";
@@ -16,10 +16,8 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
-import type { Mouth } from "../avatar/faces";
 
-const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
-const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
+const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5, run: 6.2 }; // studs covered by one loop of the clip
 
 const SAMPLES = 6; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
@@ -37,7 +35,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
-    for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
+    for (const f of a.faces ?? []) if (!getExpression(f.v)) throw new Error(`shot ${spec.id}: unknown expression "${f.v}". Known: ${Object.keys(EXPRESSIONS).join(", ")} (plus aliases)`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
@@ -118,9 +116,17 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         Object.assign(pose, evalClip(c.clip, t));
       }
       const k = Math.ceil(local);                                   // faces change on whole frames
-      const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
-      const mouth = word ? TALK[(Math.floor((k - word[0]) / 3) + (word[1] - word[0] > 9 ? 0 : 1)) % TALK.length] : undefined;
-      if (word) pose.headPitch = (pose.headPitch ?? 0) + 1.4*Math.sin(Math.PI*(local-word[0])/(word[1]-word[0]));   // a small nod on each word
+      // lip sync, speaker only: word timings win; a bare talk range falls back to seeded pseudo-words.
+      // No word/range covering this frame = not speaking, so the expression's own mouth shows.
+      let talk: TalkState | undefined;
+      const tw = (a.talkWords ?? []).find((w) => k >= w.f0 && k < w.f1);
+      if (tw) talk = talkWordState(tw, k);
+      else {
+        const range = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
+        if (range) talk = talkRangeState(range[0], range[1], k);
+      }
+      const mouth = talk?.mouth;
+      if (talk) pose.headPitch = (pose.headPitch ?? 0) + 2.2 * talk.open;   // head nods with how open the mouth is
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       const phase=local*.092+ai*1.8;

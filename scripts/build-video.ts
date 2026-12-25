@@ -98,8 +98,9 @@ const shots = story.shots.map((s: any, i: number) => {
       // "to": [x, z] = walk there over the whole shot; "path": [{ u | f | word, pos }] for anything else
       const pathOut = path ? path.map((k: any) => ({ f: k.word !== undefined ? local(k.word) : k.u !== undefined ? Math.round(k.u * (frames - 1)) : k.f, pos: k.pos }))
         : to ? [{ f: 0, pos: a.pos }, { f: frames - 1, pos: to }] : undefined;
+      const talkWordsOut = talkOut?.map(([f0,f1],k)=>{ const w=words[Math.max(0,Array.isArray(talk)?talk[0]:0)+k]; return {f0,f1,word:w?.w??"",amp:/[!A-Z]{2,}/.test(w?.w??"")?0.95:0.75}; });
       return {
-      ...a, ...(talkOut?.length ? { talk: talkOut } : {}), ...(pathOut ? { path: pathOut } : {}),
+      ...a, ...(talkOut?.length ? { talk: talkOut, talkWords: talkWordsOut } : {}), ...(pathOut ? { path: pathOut } : {}),
       clips: a.clips?.map((c: any) => ({ clip: c.clip, at: c.word !== undefined ? local(c.word) : c.at })),
       faces: a.faces?.map((f: any) => ({ v: f.v, f: f.word !== undefined ? local(f.word) : f.f })),
     }; }),
