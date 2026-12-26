@@ -40,7 +40,7 @@ looks.add("INTERIOR_NEUTRAL", {"sky": {"top": "#cfd9e6", "horizon": "#e6ecf2", "
 
 /** Town looks for the story-place sets (busStopNight, schoolGate, classroom, bedroom, shopStreet,
  *  hospitalCorridor, playground, churchHall). Pair each set's `time` param with the matching look:
- *  day->TOWN_DAY, dusk->TOWN_DUSK, night->TOWN_NIGHT, rain->TOWN_RAIN, interiors->INTERIOR_WARM.
+ *  day->TOWN_DAY or TOWN_GOLDEN (anti-flat), dusk->TOWN_DUSK, night->TOWN_NIGHT, rain->TOWN_RAIN, interiors->INTERIOR_WARM.
  *  Saturated colour is deliberate (no grey blank); bloom thresholds sit below the sets' glow colours
  *  (lamp heads, lit windows, signs) so practicals halo without washing out faces. */
 
@@ -50,6 +50,15 @@ looks.add("TOWN_DAY", {
   fog: { color: "#bcd9ee", density: 0.0032 },
   lights: { hemi: { sky: "#dff0ff", ground: "#7a8a5e", intensity: 1.15 }, key: { color: "#fff1d6", intensity: 2.9, from: [-0.55, 0.95, 0.55], shadow: true } },
   post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.28, radius: 0.6, threshold: 0.92 }, ao: { radius: 1.3, intensity: 0.85 }, grade: { saturation: 1.13, contrast: 1.03, lift: [0, 0, 0.004], gain: [1.03, 1.0, 0.97], gamma: 1, vignette: 0.07 } },
+});
+
+/** TOWN_GOLDEN: late-afternoon gold — low warm sun, long shadows, saturated colour. The anti-flat default
+ *  for daytime exteriors: if a day shot looks cheap or washed out, try this before TOWN_DAY. */
+looks.add("TOWN_GOLDEN", {
+  sky: { top: "#5f9fd8", horizon: "#ffd9a0", gradientHeight: 0.46, haze: "#ffcf9e", hazeHeight: 0.04, cloudLight: "#fff3e0", cloudDark: "#a8b8d8", cloudCover: 0.24, cloudScale: 1.05, cloudSeed: 23 },
+  fog: { color: "#e8c9a0", density: 0.0038 },
+  lights: { hemi: { sky: "#ffe9c9", ground: "#6e5a3e", intensity: 0.95 }, key: { color: "#ffc98a", intensity: 3.1, from: [-0.85, 0.38, 0.45], shadow: true } },
+  post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.4, radius: 0.7, threshold: 0.86 }, ao: { radius: 1.35, intensity: 0.95 }, grade: { saturation: 1.18, contrast: 1.05, lift: [0.006, 0.002, 0], gain: [1.07, 1.0, 0.9], gamma: 1, vignette: 0.13 } },
 });
 
 /** TOWN_DUSK: golden-hour town — orange horizon under violet, long warm key, lamps starting to bloom. */

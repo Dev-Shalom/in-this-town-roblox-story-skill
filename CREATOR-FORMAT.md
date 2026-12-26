@@ -121,3 +121,22 @@ Each hook carries its why, first partial answer, bigger question and twist seed.
 | 18 | The two-storey clinic has a lift, and tonight it stopped at floor nine. | What is on floor nine? | The clinic treats illnesses the town has not caught yet, upstairs. | Why is Zara's name on a floor-nine chart dated next year? | Floor nine is where the town keeps the cures, and something up there has started refusing patients. |
 | 19 | The night guard locks the town gate from the outside every morning, then climbs back in. | What is he locking out, or in? | The gate keeps the town's dreams from wandering off at night. | What followed him over the wall this morning? | He is not guarding the town from the night; he is the only one who remembers the night, and it wants its memories back. |
 | 20 | At 7pm every phone in town rings the same unknown number, and the caller is breathing in the room. | Who is calling everyone at once? | The call is the town's old emergency line, testing if anyone still answers. | Why did only one phone not ring, and whose is it? | The silent phone belongs to the caller, who has been sitting at someone's dinner table all along. |
+
+## Adopted directing discipline (2026-12-26)
+Original equivalents built into this studio; full detail in references/proof-sheet-qa.md.
+- **17 canonical expressions** (happy, laugh, smug, proud, determined, worried, scared, shocked,
+  hollowShock, scream, sad, tear, angry, grittedAngry, confused, sleeping, evilSmile). Every actor
+  declares one every shot; swap on the beat word. `direction-check --strict` fails a faceless actor.
+- **Proof sheet before draft**: one still per shot, QA checklist (wrong face, flat/cheap, dark faces,
+  camera behind head, missing props, background depth, sign readability, caption sync, continuity),
+  approve-or-fix each frame. Fix vocabulary: "shot N wrong face / flat / dark face / missing prop".
+- **Look rules anti-flat**: TOWN_GOLDEN default for day exteriors, TOWN_DUSK turning points,
+  night/rain faces need a practical (lamp, lit window, sign), closer camera before more decoration.
+- **Set dressing declared per shot**: foreground/midground/background layers + premiseProp + sign.
+  The object the line names is visible that second; signs read at phone size.
+- **Camera vocabulary declared per shot**: closeUp, lowAngle, drone, tracking, pushIn, pullBack,
+  whip, locked. No consecutive repeat of move + distance; declared intent checked against keys.
+- **Voice-first**: stakes test one sentence, script + loop map, approved voice aligned to words,
+  then shots directed to word onsets (cuts, captions, face swaps, lip sync).
+- **MY-STYLE.md** persistent corrections loop: every accepted fix becomes a dated rule, read before
+  directing the next story. A correction made twice is a system bug.

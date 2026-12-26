@@ -28,6 +28,10 @@ const describeCamera = (s: any) => {
   if (d1 < d0 * 0.97) parts.push(`push-in ${Math.round((1 - d1 / d0) * 100)} %`); else if (d1 > d0 * 1.2) parts.push(`pull-back x${(d1 / d0).toFixed(1)}`);
   if (turn > 4 && a.f >= 0) parts.push("pan/whip");
   if (z.pos[1] - a.pos[1] > 3) parts.push("rising");
+  if (a.pos[1] < a.target[1] - 0.5) parts.push("low angle");
+  if (a.pos[1] > a.target[1] + 8) parts.push("drone/high");
+  if (dist(a.pos, z.pos) > 4 && turn > 2) parts.push("tracking");
+  if (s.camera.move) parts.push(`declared:${s.camera.move}`);
   if (s.camera.shake?.length) parts.push("shake");
   return parts.join(", ");
 };
@@ -56,6 +60,19 @@ const md = [
   `${shots.length} shots, ${(start / FPS).toFixed(2)} s, ${words.length} words. Shot length: mean ${mean.toFixed(2)} s, median ${sorted[Math.floor(sorted.length / 2)].toFixed(2)} s, ` +
   `range ${sorted[0].toFixed(2)}–${sorted[sorted.length - 1].toFixed(2)} s; ${(((shots.length - 1) / (start / FPS)) * 60).toFixed(0)} cuts per minute.`, "",
   "| # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |", "|---|---|---|---|---|---|---|---|---|---|", ...rows, "",
+  "## Proof-sheet QA (approve-or-fix every frame before draft)",
+  "- [ ] Wrong face: each actor expression matches the line that second; swap on the beat word",
+  "- [ ] Flat/cheap: if a frame looks washed out, golden/dusk look, closer camera, more background layers",
+  "- [ ] Dark faces: night/rain frames keep a practical (lamp, lit window, sign) near the face",
+  "- [ ] Camera behind head / cropped head / actor turned away from the action",
+  "- [ ] Missing props: the object the line names is visible, in the right hands",
+  "- [ ] Background depth: foreground edge, dressed midground, living background; never blank space",
+  "- [ ] Sign readability: premise signs/clues legible at phone size, not cropped or reversed",
+  "- [ ] Caption sync: caption word matches the spoken word on the cut frame; keyword in yellow",
+  "- [ ] Continuity: cast design, clothing, height, screen direction, prop ownership locked",
+  "Fix vocabulary: \"shot N wrong face\", \"shot N flat, go golden + closer\", \"shot N dark face, add practical\",",
+  "\"shot N camera behind head\", \"shot N missing prop\", \"shot N blank background\", \"shot N sign unreadable\".",
+  "Every accepted fix is written into MY-STYLE.md so it is never corrected twice.", "",
 ].join("\n");
 fs.writeFileSync(path.join(dir, "beats.md"), md);
 fs.writeFileSync(path.join(dir, "board_labels.json"), JSON.stringify(labels, null, 1));

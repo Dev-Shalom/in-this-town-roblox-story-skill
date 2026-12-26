@@ -38,9 +38,9 @@ This kit is delivered as a **ZIP download after purchase**. That ZIP is the full
 
 ## Story-matched places, faces and lip sync
 
-Eight reusable story places ship in the studio: rainy night bus stop, school gate, classroom, bedroom, shop street and market, hospital corridor, playground and church hall. Each has signs, props and clues for the storyline, foreground and background depth, and day, dusk, night or rain variants. Five town lighting looks cover day, dusk, night, rain and warm interiors.
+Eight reusable story places ship in the studio: rainy night bus stop, school gate, classroom, bedroom, shop street and market, hospital corridor, playground and church hall. Each has signs, props and clues for the storyline, foreground and background depth, and day, dusk, night or rain variants. Six town lighting looks cover day, golden hour (the anti-flat default for day exteriors), dusk, night, rain and warm interiors.
 
-Faces include happy, scared, shocked, sad, angry, confused, sleeping and evil smile, with brows, blink and look direction. Word-timed lip sync moves only the speaker mouth, opening and closing with each word shape and loudness. Movements include point, wave, head shake, nod, turn, hug, fall, jump, knock, carry bag, open door, sweep, chat gestures, walk and run.
+Seventeen canonical expressions are the directing vocabulary (happy, laugh, smug, proud, determined, worried, scared, shocked, hollow shock, scream, sad, tear, angry, gritted angry, confused, sleeping, evil smile), plus special faces, brows, blink and look direction. Every actor declares an expression in every shot, swapped on the beat word. Word-timed lip sync moves only the speaker mouth, opening and closing with each word shape and loudness. Movements include point, wave, head shake, nod, turn, hug, fall, jump, knock, carry bag, open door, sweep, chat gestures, walk and run.
 
 The directing system uses a curiosity loop: an impossible hook with personal danger, a partial answer every few seconds that opens a bigger question, a turn, a twist that changes what earlier clues meant, and a final callback. Twenty starter hooks with loop maps are included in CREATOR-FORMAT.md.
 
@@ -57,7 +57,10 @@ Vertical **540×960, 30 fps** animated story Shorts in the viral "In this town�
 - **Emotion & body SFX** — gasps, screams, excited pops, crying, hugs, heartbeat, whooshes, synced to the exact word, low under voice and music
 - **Pop captions** — bigger, lower, one animated word at a time, white/yellow bold with black outline
 - **Fast pacing** — beats every 1–2 seconds, scene changes every few seconds, twist that recontextualises the rule, short chilling final line
-- **Storyboard-first workflow** — inspect and fix every frame before the final render
+- **Storyboard-first workflow** — proof sheet of every shot, QA checklist (wrong face, flat/cheap, dark faces, camera behind head, missing props, background depth, sign readability, caption sync), approve-or-fix before the final render
+- **Direction check** — `direction-check --strict` fails a faceless actor and flags undeclared camera moves (close-up, low angle, drone, tracking, push-in, pull-back, whip, locked) and undressed shots before you render
+- **Voice-first directing** — one-sentence stakes test, approved voice aligned to words, then cuts, captions and face swaps land on word onsets
+- **MY-STYLE.md corrections loop** — every accepted fix becomes a dated rule your AI reads before the next story, so nothing is corrected twice
 - **Automatic audits** — black frames, cut changes, camera shake, audio levels checked for you
 
 ### Styles you can create

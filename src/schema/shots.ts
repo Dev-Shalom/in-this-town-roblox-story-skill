@@ -50,7 +50,18 @@ export const shotSpec = z.object({
   setParams: z.record(z.unknown()).optional(),
   look: z.string(),
   actors: z.array(actorSpec),
-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional() }).strict(),
+  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
+    /** declared camera vocabulary for this shot (director intent; direction-check verifies keys roughly match).
+     *  closeUp = face fills frame, lowAngle = camera below eyes looking up, drone = high wide reveal,
+     *  tracking = camera travels with the actor, pushIn/pullBack = distance change, whip = fast pan into the shot,
+     *  locked = still frame, the action moves. Vary it: no two consecutive shots share move + distance. */
+    move: z.enum(["closeUp", "lowAngle", "drone", "tracking", "pushIn", "pullBack", "whip", "locked"]).optional() }).strict(),
+  /** set-dressing intent for this shot: the three depth layers plus the premise prop/clue that must read on screen.
+   *  direction-check flags a shot with no dressing declared; proof-sheet QA verifies each layer is actually visible. */
+  dressing: z.object({
+    foreground: z.string().optional(), midground: z.string().optional(), background: z.string().optional(),
+    premiseProp: z.string().optional(), sign: z.string().optional(),
+  }).strict().optional(),
   /** where the sun's shadow box sits and how wide it is (studs). Default: around the first actor, 14 studs */
   shadow: z.object({ focus: v3, extent: z.number().positive() }).strict().optional(),
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */

@@ -43,7 +43,25 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", mouth: "o" },
+  // story-beat additions: the feelings town stories actually turn on
+  proud: { eyes: "open", brows: "raised", mouth: "smirk", look: [0, -0.02] },
+  determined: { eyes: "open", brows: "angry", mouth: "dash" },
+  relieved: { eyes: "arcs", brows: "raised", mouth: "smileU" },
+  embarrassed: { eyes: "dots", brows: "worried", mouth: "wavy", look: [0.05, 0.04], cheeks: true },
+  suspicious: { eyes: "halfLid", brows: "oneArch", mouth: "dash", look: [0.05, 0] },
+  lovestruck: { eyes: "arcs", brows: "raised", mouth: "bigD", cheeks: true },
+  dizzy: { eyes: "chevron", brows: "confused", mouth: "zigzag" },
+  pleading: { eyes: "wide", brows: "sad", mouth: "smallO", look: [0, -0.03] },
 };
+
+/** The canonical 17 expressions every shot author picks from first (one per actor per shot, minimum).
+ *  The full EXPRESSIONS table has more for special beats; aliases never count as separate faces. */
+export const CANONICAL_EXPRESSIONS = [
+  "happy", "laugh", "smug", "proud", "determined",
+  "worried", "scared", "shocked", "hollowShock", "scream",
+  "sad", "tear", "angry", "grittedAngry", "confused",
+  "sleeping", "evilSmile",
+] as const;
 
 /** synonyms an author may write in shots.json; each maps to a canonical expression above (never a separate drawing) */
 export const EXPRESSION_ALIASES: Record<string, string> = {
@@ -56,6 +74,9 @@ export const EXPRESSION_ALIASES: Record<string, string> = {
   asleep: "sleeping", sleep: "sleeping",
   evil: "evilSmile", sinister: "evilSmile",
   neutral: "blank", calm: "dotSmile", laughing: "laugh",
+  brave: "determined", resolved: "determined", shy: "embarrassed", blushing: "embarrassed",
+  relieved: "relieved", phew: "relieved", wary: "suspicious", sideEye: "suspicious",
+  inLove: "lovestruck", begging: "pleading", please: "pleading",
 };
 export const resolveExpression = (name: string): string => EXPRESSION_ALIASES[name] ?? name;
 export const getExpression = (name: string): FaceSpec | undefined => EXPRESSIONS[resolveExpression(name)];
