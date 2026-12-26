@@ -3,7 +3,8 @@
 // palette. The street runs along -Z; x < 0 is the left side. Units are studs; ground is y = 0.
 import * as THREE from "three";
 import { rng } from "../core/rng";
-import { makeCanvas, noiseCanvas, toTexture } from "../tex/textures";
+import { makeCanvas } from "../tex/textures";
+import { brickMaterial, roadMaterial, roofMaterial } from "../tex/materials";
 import { coursedStones, fieldFromCanvas, reliefMaterial, rubbleMaterial, noiseField, type Courses, type Field } from "../tex/relief";
 
 /** house walls: rubble in courses about 0.6 studs tall, stones 1 to 3 times as long as they are tall */
@@ -74,6 +75,13 @@ const gable = (() => {
     g.setIndex([0, 1, 2, 4, 3, 5, 0, 2, 5, 0, 5, 3, 1, 4, 5, 1, 5, 2]);
     g = g.toNonIndexed();
     g.computeVertexNormals();
+    // UVs so the roof material can map: gable ends use x, slopes use z (along the ridge), v is height
+    const pos = g.getAttribute("position"), uv = new Float32Array(pos.count * 2);
+    for (let i = 0; i < pos.count; i++) {
+      uv[i * 2] = Math.floor(i / 3) < 2 ? pos.getX(i) + 0.5 : pos.getZ(i) + 0.5;
+      uv[i * 2 + 1] = pos.getY(i);
+    }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     return g;
   };
 })();
@@ -119,10 +127,10 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
   scene.add(ground);
 
   const h = p.houses;
-  const roofMat = new THREE.MeshStandardMaterial({ map: toTexture(noiseCanvas({ size: 256, seed: 5, dark: h.roofDark, light: h.roofColor, baseCells: 24, octaves: 3, contrast: 1.4, grain: 0.3 }), [3, 2]), roughness: 0.85 });
+  const roofMat = roofMaterial({ base: h.roofColor, dark: h.roofDark, seed: 5, repeat: [5, 2.5] });
   const stone = wallStone(h, p.seed + 40);
   const side = rubbleMaterial({ seed: p.seed + 41, size: 512, courses: HOUSE_COURSES, light: h.wall, dark: h.wallDark, mortar: "#" + new THREE.Color(h.wallDark).multiplyScalar(0.45).getHexString(), repeat: [2, 2], strength: 3, variation: 1.3 }).material;
-  const chimney = new THREE.MeshStandardMaterial({ color: h.wallDark, roughness: 0.95 });
+  const chimney = brickMaterial({ base: h.wallDark, mortar: "#" + new THREE.Color(h.wallDark).multiplyScalar(0.55).getHexString(), seed: p.seed + 42, repeat: [0.8, 1.6] });
   for (const s of h.sides) {
     const sx = s === "left" ? -1 : 1, hx = s === "right" ? h.rightX ?? h.x : h.x;
     let z = s === "right" ? h.rightZ0 ?? h.z0 : h.z0, i = s === "right" ? 100 : 0;
@@ -150,7 +158,7 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
   if (p.kerb) {
     // a raised pavement from the kerb edge back to the houses; crowds stand on it
     const wPav = Math.max(1.2, h.x + 4 - p.kerb.x);
-    const k = new THREE.Mesh(new THREE.BoxGeometry(wPav, p.kerb.height, 1600), new THREE.MeshStandardMaterial({ color: p.kerb.color, roughness: 0.9 }));
+    const k = new THREE.Mesh(new THREE.BoxGeometry(wPav, p.kerb.height, 1600), roadMaterial({ base: p.kerb.color, seed: p.seed + 43, repeat: [1, 120], roughness: 0.9 }));
     k.position.set(-p.kerb.x - wPav / 2, p.kerb.height / 2, -600);
     k.castShadow = true; k.receiveShadow = true;
     scene.add(k);
@@ -158,7 +166,7 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
   /** positions where fire bowls stand; the caller adds "flame" effects on top (y = 2.3) */
   const bowlSpots: [number, number, number][] = [];
   if (p.bowls) {
-    const ped = new THREE.MeshStandardMaterial({ color: p.bowls.pedestal, roughness: 0.95 }), iron = new THREE.MeshStandardMaterial({ color: p.bowls.bowl, roughness: 0.55, metalness: 0.5 });
+    const ped = brickMaterial({ base: p.bowls.pedestal, mortar: "#" + new THREE.Color(p.bowls.pedestal).multiplyScalar(0.55).getHexString(), seed: p.seed + 44, repeat: [2, 1] }), iron = new THREE.MeshStandardMaterial({ color: p.bowls.bowl, roughness: 0.55, metalness: 0.5 });
     for (let z = p.bowls.z0; z > p.bowls.z1; z -= p.bowls.step) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.0, 1.5, 7), ped);

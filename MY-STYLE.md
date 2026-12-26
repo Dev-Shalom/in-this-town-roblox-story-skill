@@ -12,9 +12,18 @@ concrete and testable on a contact sheet. Newest first.
 - Night/rain faces always have a practical light near them. Dark face = bug, not mood.
 - Premise prop visible the second the line names it; signs readable at phone size.
 - Camera move declared per shot; never repeat move + distance on consecutive cuts.
+- Close/low discipline (direction-check --strict enforces): dialogue reaches <=14 studs, emotional
+  faces <=12 (FOV-normalised, closest key); wide is >=16, never two wides in a row and never for a
+  spoken line; no high angle (>12deg above target all shot) on an emotional beat. Wide = silent
+  establishing/drone reveal only; at most half the shots in a sequence may be wide.
+- Interiors read behind a close face: kitchen = cabinets/stove/sink/bowls/set table/curtains/rug/
+  clock/shelves/fridge; bedroom/classroom = layered props at frame edges, centre clear for actors.
 - Living town behind the action: extras with daily life who react to the impossible thing.
 
 ## Corrections log
+- 2026-12-26 (town-proof): 5 of 6 shots were wide (17-26 studs) with dialogue playing small; the old
+  check passed it. New close/low rules flag wide dialogue/face shots, consecutive wides, high angle
+  on emotional beats, and majority-wide sequences. Re-direct town-proof close before any final.
 - 2026-12-26 (town-proof): declared camera moves must match the keys — a "closeUp" from 22 studs and a
   "drone" at eye height were flagged by direction-check. Declare honestly or move the camera.
 - 2026-12-26 (town-proof): market shot read wide/flat; pulling the camera to 55% distance fixed it
@@ -26,3 +35,9 @@ concrete and testable on a contact sheet. Newest first.
 
 ## Add your rules below this line
 <!-- format: - YYYY-MM-DD (project/shot): rule. What taught it. -->
+
+## Sound-effect words + real voice (locked 2026-12-26, Shalom)
+- Every sound-effect word spoken/captioned MUST have the matching real SFX behind the voice, synced to the exact word onset, once per repetition: "creak, creak, creak" = a creaking sound on each creak; "tick, tick, tick" = a clock tick on each tick. Same for knock, beep, bell, tap, hum, drip, bang, click, splash, ring, buzz, thud and any other onomatopoeia in the script.
+- SFX sit low under voice and music, never louder than the voice, timed to the word/action that second. Caption, voice, picture and SFX land together.
+- If no suitable matching SFX exists, leave it out. Never fake it with a wrong or generic sound.
+- Voice must sound real and immersed in the story, matching its vibe every time. Never sound like reading. Perform the beat: urgent warning, scared curiosity, whispered dread, panic spike, breathless run, slow horror reveal, flat chilling final line, with natural pauses and speed/pitch/volume shifts per beat.

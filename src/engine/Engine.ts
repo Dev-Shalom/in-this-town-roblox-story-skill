@@ -33,7 +33,7 @@ export class Engine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap; // soft in r187 (radius Vogel sampling); PCFSoftShadowMap is deprecated -> hard BASIC fallback
     const gl = this.renderer.getContext();
     const ext = gl.getExtension("WEBGL_debug_renderer_info");
     this.info = {
@@ -114,6 +114,7 @@ export const dayRig = (scene: THREE.Scene, extent = 14) => {
   sun.position.set(9, 16, 12);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.radius = 6; // texels of PCF spread: soft edge without losing contact darkness
   Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, near: 1, far: 80 });
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;

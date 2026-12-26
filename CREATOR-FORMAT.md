@@ -140,3 +140,9 @@ Original equivalents built into this studio; full detail in references/proof-she
   then shots directed to word onsets (cuts, captions, face swaps, lip sync).
 - **MY-STYLE.md** persistent corrections loop: every accepted fix becomes a dated rule, read before
   directing the next story. A correction made twice is a system bug.
+
+## Sound-effect words + real voice (locked 2026-12-26, Shalom)
+- Every sound-effect word spoken/captioned MUST have the matching real SFX behind the voice, synced to the exact word onset, once per repetition: "creak, creak, creak" = a creaking sound on each creak; "tick, tick, tick" = a clock tick on each tick. Same for knock, beep, bell, tap, hum, drip, bang, click, splash, ring, buzz, thud and any other onomatopoeia in the script.
+- SFX sit low under voice and music, never louder than the voice, timed to the word/action that second. Caption, voice, picture and SFX land together.
+- If no suitable matching SFX exists, leave it out. Never fake it with a wrong or generic sound.
+- Voice must sound real and immersed in the story, matching its vibe every time. Never sound like reading. Perform the beat: urgent warning, scared curiosity, whispered dread, panic spike, breathless run, slow horror reveal, flat chilling final line, with natural pauses and speed/pitch/volume shifts per beat.

@@ -46,6 +46,10 @@ The directing system uses a curiosity loop: an impossible hook with personal dan
 
 ![Story places proof](docs/preview/story-places-proof.jpg)
 
+Graphics are procedural and textured, not flat colour: brick, wood planks, woven fabric, roof shingles and asphalt are painted in code with bump, soft shadows fall from a high-resolution shadow map, and a subtle depth of field keeps the speaker sharp while backgrounds melt. A warm face key light follows each actor so expressions read at night. Arms and legs bend at elbow and knee in walk and run cycles, and faces carry sweat, tears and freckles on the beats that need them. Interiors are dressed in detail: kitchen cabinets, stove, sink and shelves; bedroom dresser, shelves and school bag; classroom coat hooks, reading corner and teacher-desk clutter. The direction check now also fails wide dialogue, wide emotional faces, consecutive wides and high angles on emotional beats, so close and low cameras are enforced, not hoped for.
+
+![Equivalents proof sheet](docs/preview/proof-sheet-equivalents.jpg)
+
 ## ✨ What it creates
 
 Vertical **540×960, 30 fps** animated story Shorts in the viral "In this town…" form:
@@ -258,3 +262,9 @@ The underlying animation engine is **Apache License 2.0** work by **Clara-Vale-S
 **Make the town. Break the rule. Hook them in 3 seconds.** 🎬
 
 </div>
+
+## Sound-effect words + real voice (locked 2026-12-26, Shalom)
+- Every sound-effect word spoken/captioned MUST have the matching real SFX behind the voice, synced to the exact word onset, once per repetition: "creak, creak, creak" = a creaking sound on each creak; "tick, tick, tick" = a clock tick on each tick. Same for knock, beep, bell, tap, hum, drip, bang, click, splash, ring, buzz, thud and any other onomatopoeia in the script.
+- SFX sit low under voice and music, never louder than the voice, timed to the word/action that second. Caption, voice, picture and SFX land together.
+- If no suitable matching SFX exists, leave it out. Never fake it with a wrong or generic sound.
+- Voice must sound real and immersed in the story, matching its vibe every time. Never sound like reading. Perform the beat: urgent warning, scared curiosity, whispered dread, panic spike, breathless run, slow horror reveal, flat chilling final line, with natural pauses and speed/pitch/volume shifts per beat.

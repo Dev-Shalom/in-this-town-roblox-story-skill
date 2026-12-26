@@ -3,6 +3,7 @@
 // The subject stands near the origin; the wall is behind them at -Z. One builder, two palettes.
 import * as THREE from "three";
 import { rubbleMaterial } from "../tex/relief";
+import { roofMaterial } from "../tex/materials";
 import { vfx, type Vfx } from "../vfx";
 
 export type CourtyardParams = {
@@ -55,7 +56,7 @@ export const buildCourtyard = (scene: THREE.Scene, p: CourtyardParams, seed: num
   const side = wallMat(60, H);
   for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(3, H, 60), side); m.position.set(sx * (W / 2 + 1.5), H / 2, z + 30); scene.add(shadow(m)); }
   // towers at the back corners
-  const towerMat = wallMat(38, H * 1.5), roofMat = new THREE.MeshStandardMaterial({ color: p.roof, roughness: 0.8 });
+  const towerMat = wallMat(38, H * 1.5), roofMat = roofMaterial({ base: p.roof, repeat: [6, 2], roughness: 0.8 });
   for (const sx of [-1, 1]) {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(6, 6.4, H * 1.5, 20), towerMat);
     t.position.set(sx * (W / 2 - 4), H * 0.75, z - 3);

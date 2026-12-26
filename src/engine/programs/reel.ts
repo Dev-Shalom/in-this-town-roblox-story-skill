@@ -28,6 +28,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const scene = new THREE.Scene();
   const camera = e.makeCamera(spec.camera.fov ?? 47);
   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  // clone post+dof: the preset object is shared across shots and DOF focus is mutated per frame below
+  const post = { ...look.post, dof: look.post.dof ? { ...look.post.dof } : undefined };
+  if (spec.camera.focus !== undefined) post.dof = { ...(post.dof ?? {}), focus: spec.camera.focus };
+  const autoFocus = !!post.dof && post.dof.focus === undefined && !post.dof.focusPoint;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
@@ -136,6 +140,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       av.setPose(pose);
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
+    if (autoFocus && actors[0]) { const [fx, fz] = actors[0].at(local); post.dof!.focusPoint = [fx, 2 + (actors[0].a.elevation ?? 0), fz]; }
     if(scene.userData.flakes)scene.userData.flakes.position.set(Math.sin(local*.038)*.6,-.035*local,0);
     evalCamera(camera, spec.camera, local, seed);
     for (const c of crowds) c.update(local);
@@ -148,7 +153,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     }
     for (const v of setFx) v.update(local, camera);
   };
-  return { stage: { scene, camera, post: look.post }, spec, start, update, seed };
+  return { stage: { scene, camera, post }, spec, start, update, seed };
 };
 
 programs.add("reel", (e, props) => {

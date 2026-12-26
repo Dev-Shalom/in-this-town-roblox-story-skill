@@ -50,7 +50,10 @@ export const shotSpec = z.object({
   setParams: z.record(z.unknown()).optional(),
   look: z.string(),
   actors: z.array(actorSpec),
-  camera: z.object({ fov: z.number().min(10).max(100).optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
+  camera: z.object({ fov: z.number().min(10).max(100).optional(),
+    /** depth-of-field focus distance in studs from the camera (enables DOF even if the look has none).
+     *  Omit to auto-focus on the first actor when the look enables DOF (town looks do, subtly). */
+    focus: z.number().positive().optional(), keys: z.array(camKey).min(1), shake: z.array(shake).optional(), roll: z.number().optional(),
     /** declared camera vocabulary for this shot (director intent; direction-check verifies keys roughly match).
      *  closeUp = face fills frame, lowAngle = camera below eyes looking up, drone = high wide reveal,
      *  tracking = camera travels with the actor, pushIn/pullBack = distance change, whip = fast pan into the shot,

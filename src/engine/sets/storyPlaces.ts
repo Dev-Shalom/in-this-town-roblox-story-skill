@@ -11,6 +11,7 @@
 import * as THREE from "three";
 import { hash01, rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, softDiscTexture, toTexture } from "../tex/textures";
+import { brickMaterial, fabricMaterial, roadCanvas, roofMaterial, woodCanvas, woodMaterial } from "../tex/materials";
 import type { Vfx } from "../vfx";
 
 export type StoryTime = "day" | "dusk" | "night" | "rain";
@@ -106,6 +107,7 @@ const group = (g: THREE.Object3D, x = 0, y = 0, z = 0, ry = 0) => {
 };
 
 // ---------------------------------------------------------------- procedural textures
+// brick/wood/fabric/roof/road surfaces come from ../tex/materials; the helpers below are set-specific
 const tex = (w: number, h: number, paint: (ctx: CanvasRenderingContext2D, w: number, h: number) => void) => {
   const { canvas, ctx } = makeCanvas(w, h);
   paint(ctx, w, h);
@@ -123,17 +125,6 @@ const speckle = (base: string, dots: string[], n: number, seed: number, rMax = 3
     ctx.beginPath(); ctx.arc(r() * 512, r() * 512, 0.6 + r() * rMax, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
 });
-const planks = (base: string, dark: string, seed = 4) => tex(512, 512, (ctx) => {
-  const r = rng(seed);
-  for (let i = 0; i < 6; i++) {
-    ctx.fillStyle = shade(base, 0.9 + r() * 0.22); ctx.fillRect(0, i * 86, 512, 84);
-    ctx.strokeStyle = dark; ctx.globalAlpha = 0.35;
-    for (let k = 0; k < 7; k++) { ctx.beginPath(); const y = i * 86 + 8 + r() * 68;
-      ctx.moveTo(0, y); ctx.bezierCurveTo(150, y + r() * 6 - 3, 350, y + r() * 6 - 3, 512, y); ctx.stroke(); }
-    ctx.globalAlpha = 1; ctx.fillStyle = dark; ctx.fillRect(0, i * 86 + 84, 512, 2);
-    ctx.fillRect(r() * 512, i * 86, 2, 84);
-  }
-});
 const tiles = (a: string, b: string, n: number, grout: string) => tex(512, 512, (ctx) => {
   const s = 512 / n;
   ctx.fillStyle = grout; ctx.fillRect(0, 0, 512, 512);
@@ -149,20 +140,6 @@ const paving = (base: string, joint: string, seed = 9) => tex(512, 512, (ctx) =>
     ctx.fillStyle = shade(base, 0.88 + r() * 0.26);
     ctx.beginPath(); ctx.roundRect(col * 256 + (row % 2) * 128 + 5, row * 128 + 5, 246, 118, 10); ctx.fill();
   }
-});
-const bricks = (base: string, mortar: string, seed = 5) => tex(512, 512, (ctx) => {
-  const r = rng(seed);
-  ctx.fillStyle = mortar; ctx.fillRect(0, 0, 512, 512);
-  for (let row = 0; row < 12; row++) for (let col = -1; col < 5; col++) {
-    ctx.fillStyle = shade(base, 0.82 + r() * 0.4);
-    ctx.fillRect(col * 128 + (row % 2) * 64 + 4, row * 43 + 4, 120, 35);
-  }
-});
-const stripes = (a: string, b: string, n = 8) => tex(512, 256, (ctx) => {
-  for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? a : b; ctx.fillRect((i * 512) / n, 0, 512 / n + 1, 256); }
-  const grd = ctx.createLinearGradient(0, 0, 0, 256);
-  grd.addColorStop(0, "rgba(255,255,255,0.14)"); grd.addColorStop(1, "rgba(0,0,0,0.2)");
-  ctx.fillStyle = grd; ctx.fillRect(0, 0, 512, 256);
 });
 const groundPlane = (g: THREE.Object3D, w: number, d: number, canvas: HTMLCanvasElement, repeat: [number, number], x = 0, z = 0, y = 0, rough = 0.95) => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), matTex(canvas, repeat, rough));
@@ -260,8 +237,9 @@ const clockFace = (g: THREE.Object3D, x: number, y: number, z: number, r: number
 const LEAF = ["#2e7d46", "#3d9955", "#256b3a", "#57ab5e"];
 const tree = (g: THREE.Object3D, x: number, z: number, s = 1, seed = 1, leaf?: string) => {
   const q = group(g, x, 0, z), r = rng(seed);
-  cyl(q, 0, 1.9 * s, 0, 0.32 * s, 0.48 * s, 3.8 * s, "#6a4a32", { seg: 9 });
-  cyl(q, 0.7 * s, 3.4 * s, 0, 0.16 * s, 0.24 * s, 2.2 * s, "#6a4a32", { rz: -0.6, seg: 8 });
+  const bark = woodMaterial({ base: "#6a4a32", dark: "#46301e", seed, vertical: true, repeat: [1.5, 1] });
+  cyl(q, 0, 1.9 * s, 0, 0.32 * s, 0.48 * s, 3.8 * s, bark, { seg: 9 });
+  cyl(q, 0.7 * s, 3.4 * s, 0, 0.16 * s, 0.24 * s, 2.2 * s, bark, { rz: -0.6, seg: 8 });
   for (let i = 0; i < 5; i++)
     ball(q, (r() - 0.5) * 3.4 * s, (4.6 + r() * 1.8) * s, (r() - 0.5) * 3 * s, (1.5 + r() * 1.1) * s,
          leaf ?? LEAF[i % LEAF.length], { sy: 0.88 });
@@ -317,8 +295,9 @@ const lampPost = (g: THREE.Object3D, x: number, z: number, pal: Pal, o: { h?: nu
 };
 const bench = (g: THREE.Object3D, x: number, z: number, ry = 0, wood = "#9a6a42", iron = "#22303c") => {
   const q = group(g, x, 0, z, ry);
-  for (let i = 0; i < 3; i++) box(q, 0, 1.55, -0.42 + i * 0.42, 4.6, 0.16, 0.36, wood);
-  for (let i = 0; i < 2; i++) box(q, 0, 2.25 + i * 0.62, -0.78 - i * 0.1, 4.6, 0.42, 0.14, wood, { rx: -0.16 });
+  const slat = woodMaterial({ base: wood, seed: 3, repeat: [2, 0.4] });
+  for (let i = 0; i < 3; i++) box(q, 0, 1.55, -0.42 + i * 0.42, 4.6, 0.16, 0.36, slat);
+  for (let i = 0; i < 2; i++) box(q, 0, 2.25 + i * 0.62, -0.78 - i * 0.1, 4.6, 0.42, 0.14, slat, { rx: -0.16 });
   for (const s of [-1, 1]) {
     box(q, s * 2.05, 0.78, 0.28, 0.18, 1.56, 0.18, iron);
     box(q, s * 2.05, 1.15, -0.62, 0.18, 2.3, 0.18, iron, { rx: 0.1 });
@@ -333,7 +312,7 @@ const bin = (g: THREE.Object3D, x: number, z: number, color = "#1f7a5c") => {
 };
 const crateFruit = (g: THREE.Object3D, x: number, y: number, z: number, fruit: string, ry = 0, s = 1) => {
   const q = group(g, x, y, z, ry);
-  box(q, 0, 0.42 * s, 0, 2.2 * s, 0.85 * s, 1.7 * s, matTex(planks("#b0824f", "#7a5a34", 6), [1, 0.5]));
+  box(q, 0, 0.42 * s, 0, 2.2 * s, 0.85 * s, 1.7 * s, woodMaterial({ base: "#b0824f", dark: "#7a5a34", seed: 6, repeat: [1, 0.5] }));
   for (let i = 0; i < 12; i++)
     ball(q, (-0.8 + (i % 4) * 0.53) * s, (0.95 + Math.floor(i / 8) * 0.34) * s, (-0.42 + (Math.floor(i / 4) % 2) * 0.8) * s,
          0.3 * s, shade(fruit, 0.9 + hash01(i, 8) * 0.25), { shadow: false });
@@ -361,7 +340,7 @@ const chair = (g: THREE.Object3D, x: number, z: number, ry: number, color = "#2e
 };
 const table = (g: THREE.Object3D, x: number, z: number, w: number, d: number, ry = 0, top = "#c8a468", h = 2.5) => {
   const q = group(g, x, 0, z, ry);
-  box(q, 0, h, 0, w, 0.22, d, matTex(planks(top, shade(top, 0.62), 4), [w / 3, 1]));
+  box(q, 0, h, 0, w, 0.22, d, woodMaterial({ base: top, seed: 4, repeat: [w / 3, 1] }));
   for (const sx of [-1, 1]) for (const sz of [-1, 1])
     box(q, sx * (w / 2 - 0.35), h / 2, sz * (d / 2 - 0.35), 0.3, h, 0.3, shade(top, 0.72));
   return q;
@@ -384,7 +363,7 @@ const windowUnit = (g: THREE.Object3D, x: number, y: number, z: number, w: numbe
   box(q, 0, 0, 0.12, w, 0.14, 0.1, frame);
   box(q, 0, -h / 2 - 0.24, 0.16, w + 0.6, 0.2, 0.5, frame);
   if (o.curtain) for (const s of [-1, 1]) {
-    box(q, s * (w / 2 - 0.32), 0.1, 0.2, 0.62, h - 0.1, 0.14, matTex(stripes(o.curtain, shade(o.curtain, 0.78), 6), [1, 1]));
+    box(q, s * (w / 2 - 0.32), 0.1, 0.2, 0.62, h - 0.1, 0.14, fabricMaterial({ base: o.curtain, accent: shade(o.curtain, 0.78), stripes: 6, repeat: [1, 1.6] }));
     box(q, s * (w / 2 - 0.32), -h * 0.18, 0.26, 0.66, 0.18, 0.16, "#ffb637");
   }
   return q;
@@ -392,7 +371,7 @@ const windowUnit = (g: THREE.Object3D, x: number, y: number, z: number, w: numbe
 const doorUnit = (g: THREE.Object3D, x: number, z: number, color: string, o: { w?: number; h?: number; ry?: number; glass?: string; sign?: string } = {}) => {
   const w = o.w ?? 2.6, h = o.h ?? 5.6, q = group(g, x, 0, z, o.ry ?? 0);
   box(q, 0, h / 2, -0.05, w + 0.4, h + 0.3, 0.24, "#f2ead8");
-  box(q, 0, h / 2, 0.05, w, h, 0.2, matTex(planks(color, shade(color, 0.6), 8), [0.7, 1.4]));
+  box(q, 0, h / 2, 0.05, w, h, 0.2, woodMaterial({ base: color, seed: 8, vertical: true, repeat: [0.8, 1] }));
   if (o.glass) panel(q, 0, h * 0.72, 0.17, w * 0.58, h * 0.34, glowM(o.glass, 1.15));
   ball(q, w / 2 - 0.42, h * 0.48, 0.28, 0.17, "#d9a441", { shadow: false });
   box(q, 0, 0.12, 0.55, w + 0.9, 0.24, 1.1, "#9aa3ab");
@@ -406,8 +385,8 @@ const house = (g: THREE.Object3D, x: number, z: number, w: number, h: number, wa
   box(q, 0, h / 2, 0, w, h, d, plaster(wall, [w / 4, h / 4], seed));
   const rh = 2.6 + r() * 1.4;
   for (const s of [-1, 1])
-    box(q, 0, h + rh / 2, s * d * 0.24, w + 0.9, 0.32, d * 0.62, matTex(stripes(roof, shade(roof, 0.78), 14), [3, 1]), { rx: s * 0.62 });
-  box(q, w * 0.28, h + rh * 0.72, 0, 1.1, 2.2, 1.1, shade(wall, 0.8));
+    box(q, 0, h + rh / 2, s * d * 0.24, w + 0.9, 0.32, d * 0.62, roofMaterial({ base: roof, seed, repeat: [3, 1.2] }), { rx: s * 0.62 });
+  box(q, w * 0.28, h + rh * 0.72, 0, 1.1, 2.2, 1.1, brickMaterial({ base: shade(wall, 0.85), mortar: shade(wall, 0.6), seed, repeat: [0.7, 1.4] }));
   const cols = Math.max(2, Math.round(w / 3.4)), rows = Math.max(1, Math.round(h / 4.2));
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     const wx = ((i + 0.5) / cols - 0.5) * w * 0.78, wy = 2.6 + j * 3.9;
@@ -572,7 +551,7 @@ export const buildBusStopNight = (scene: THREE.Scene, p: BusStopParams = {}, see
   tree(g, -13, -13, 1.25, r.seed + 1); tree(g, 14.5, -12, 1.05, r.seed + 2); tree(g, 20, -16, 1.4, r.seed + 3);
   const spire = group(g, -21, 0, -27);
   box(spire, 0, 6, 0, 5, 12, 5, plaster("#8a7a8c", [1.4, 3], 41));
-  cone(spire, 0, 15.5, 0, 3.6, 7.5, "#33415c", { seg: 4, ry: Math.PI / 4 });
+  cone(spire, 0, 15.5, 0, 3.6, 7.5, roofMaterial({ base: "#33415c", repeat: [3, 2] }), { seg: 4, ry: Math.PI / 4 });
   panel(spire, 0, 9.5, 2.56, 1.4, 3, glowM("#ffd9a0", pal.winGain));
   if (r.time === "night" || r.time === "rain") {
     ball(g, 17, 21, -46, 2.1, glowM("#f4ecd8", 1.5), { shadow: false });
@@ -580,7 +559,7 @@ export const buildBusStopNight = (scene: THREE.Scene, p: BusStopParams = {}, see
   }
   // ground layers: pavement (mid/back), wet road (foreground), kerb between
   groundPlane(g, 90, 26, paving("#5d6b7a", "#39434f", 13), [16, 5], 0, -8.5, 0, 0.55);
-  groundPlane(g, 90, 15, speckle("#232c38", ["#334155", "#151c26", "#475569"], 5200, 14, 2.4), [14, 3], 0, 7.5, -0.02, 0.32);
+  groundPlane(g, 90, 15, roadCanvas({ base: "#232c38", dark: "#151c26", seed: 14 }), [14, 3], 0, 7.5, -0.02, 0.32); // wet asphalt
   box(g, 0, 0.14, 0.4, 90, 0.3, 0.7, "#8b98a5");
   for (let i = -6; i <= 6; i++) // dashed centre line + stop line
     box(g, i * 4.4, 0.015, 6.4, 2.3, 0.03, 0.34, i % 2 ? "#e8e2c8" : "#f5c542", { shadow: false });
@@ -599,7 +578,7 @@ export const buildBusStopNight = (scene: THREE.Scene, p: BusStopParams = {}, see
   const sh = group(g, 0, 0, -4.6);
   for (const sx of [-4.4, 4.4]) for (const sz of [-1.5, 1.5])
     cyl(sh, sx, 3.1, sz, 0.17, 0.2, 6.2, "#173f3a", { seg: 10 });
-  box(sh, 0, 6.55, 0, 10.4, 0.34, 4.4, matTex(stripes(r.accent, shade(r.accent, 0.72), 12), [2, 1]), { rx: 0.07 });
+  box(sh, 0, 6.55, 0, 10.4, 0.34, 4.4, roofMaterial({ base: r.accent, repeat: [3, 1.2], roughness: 0.6 }), { rx: 0.07 });
   box(sh, 0, 6.28, 2.05, 10.4, 0.5, 0.24, "#ffb637");
   panel(sh, 0, 3.3, -1.5, 8.8, 5.2, glassM("#a8d8e8", 0.2));
   panel(sh, -4.4, 3.3, 0, 3, 5.2, glassM("#a8d8e8", 0.16), { ry: Math.PI / 2 });
@@ -670,7 +649,7 @@ export const buildSchoolGate = (scene: THREE.Scene, p: SchoolGateParams = {}, se
   const r = resolve(p, seed, "day", "#0f766e"), pal = r.pal, g = new THREE.Group();
   scene.add(g);
   groundPlane(g, 110, 60, speckle("#3f8f4f", ["#57ab5e", "#2c6e3e", "#7cc46a"], 6500, 15, 3), [18, 10], 0, -14);
-  groundPlane(g, 110, 13, speckle("#3a4656", ["#4b5a6e", "#2a3442"], 4200, 16, 2.4), [14, 2.4], 0, 8.5, -0.02, 0.7);
+  groundPlane(g, 110, 13, roadCanvas({ base: "#3a4656", dark: "#2a3442", seed: 16 }), [14, 2.4], 0, 8.5, -0.02, 0.7);
   for (let i = -3; i <= 3; i++) box(g, i * 2.1, 0.02, 5.2, 1.25, 0.04, 4.6, "#f2ead8", { shadow: false }); // crossing
   box(g, 0, 0.14, 1.9, 110, 0.3, 0.7, "#9aa3ab");
   groundPlane(g, 7.5, 26, paving("#d8c9a8", "#a8946e", 17), [2.2, 8], 0, -8, 0.02); // path to the door
@@ -678,14 +657,14 @@ export const buildSchoolGate = (scene: THREE.Scene, p: SchoolGateParams = {}, se
   const sch = group(g, 0, 0, -17);
   box(sch, 0, 5.5, 0, 34, 11, 8, plaster(p.wall ?? "#f2e3c2", [8, 3], 18));
   box(sch, 0, 1.1, 4.06, 34, 2.2, 0.18, r.accent);
-  for (const s of [-1, 1]) box(sch, 0, 12.1, s * 1.9, 35.4, 0.36, 5.4, matTex(stripes(p.roof ?? "#b03a2e", "#8c2f24", 18), [4, 1]), { rx: s * 0.55 });
+  for (const s of [-1, 1]) box(sch, 0, 12.1, s * 1.9, 35.4, 0.36, 5.4, roofMaterial({ base: p.roof ?? "#b03a2e", repeat: [5, 1.4] }), { rx: s * 0.55 });
   for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) {
     if (i === 3 && j === 0) continue;
     windowUnit(sch, -13.5 + i * 4.5, 4.4 + j * 4.1, 4.08, 2.3, 2.9, pal, { lit: hash01(i * 7 + j, r.seed) < r.lit, frame: "#ffffff" });
   }
   const tower = group(sch, 0, 0, 3.2);
   box(tower, 0, 8, 0, 6.4, 16, 3.4, plaster(shade(p.wall ?? "#f2e3c2", 0.94), [1.6, 4], 19));
-  cone(tower, 0, 18.2, 0, 4.6, 4.6, p.roof ?? "#b03a2e", { seg: 4, ry: Math.PI / 4 });
+  cone(tower, 0, 18.2, 0, 4.6, 4.6, roofMaterial({ base: p.roof ?? "#b03a2e", repeat: [4, 2] }), { seg: 4, ry: Math.PI / 4 });
   clockFace(tower, 0, 13.4, 1.78, 1.55, "8:00", "#0b2e35");
   doorUnit(tower, 0, 1.78, r.accent, { w: 3.2, h: 5.8, glass: pal.win });
   for (let i = 0; i < 3; i++) box(tower, 0, 0.18 + i * 0.02, 2.6 + i * 0.55, 5.4 - i * 0.7, 0.36, 0.8, "#b8b0a0");
@@ -694,7 +673,7 @@ export const buildSchoolGate = (scene: THREE.Scene, p: SchoolGateParams = {}, se
   // mid: brick pillars, open iron gates, arch sign, notice board, flag
   for (const s of [-1, 1]) {
     const pil = group(g, s * 5.6, 0, -3.4);
-    box(pil, 0, 3.1, 0, 1.9, 6.2, 1.9, matTex(bricks("#b05a44", "#e2d5c0", 20), [1, 2.4]));
+    box(pil, 0, 3.1, 0, 1.9, 6.2, 1.9, brickMaterial({ base: "#b05a44", mortar: "#e2d5c0", seed: 20, repeat: [1, 2.4] }));
     box(pil, 0, 6.45, 0, 2.5, 0.5, 2.5, "#f2ead8");
     ball(pil, 0, 7.15, 0, 0.62, r.accent);
     if (pal.lamp > 0) { box(pil, 0, 5.1, 1.02, 0.7, 0.9, 0.3, glowM("#ffca7a", 1.8), { shadow: false });
@@ -767,7 +746,7 @@ export const buildClassroom = (scene: THREE.Scene, p: ClassroomParams = {}, seed
   const r = resolve(p, seed, "day", "#0f766e"), pal = r.pal, g = new THREE.Group();
   scene.add(g);
   const wall = p.wall ?? "#f6e8c8";
-  groundPlane(g, 46, 40, planks("#c99a5e", "#8a6238", 21), [7, 6], 0, -2, 0, 0.7);
+  groundPlane(g, 46, 40, woodCanvas({ base: "#c99a5e", dark: "#8a6238", seed: 21 }), [7, 6], 0, -2, 0, 0.7);
   flatDisc(g, 0.5, -0.5, 5.6, 3.9, matTex(tiles("#2e7fb8", "#f2b84b", 6, "#1d5a84"), [2, 2]), 0.03);
   box(g, 0, 5.75, -9, 30, 11.5, 0.6, plaster(wall, [7, 3], 22));
   box(g, 0, 1.7, -8.62, 30, 3.4, 0.22, plaster(r.accent, [7, 1], 23));
@@ -869,7 +848,88 @@ export const buildClassroom = (scene: THREE.Scene, p: ClassroomParams = {}, seed
   table(g, -9.6, 5.6, 3.4, 2.3, 0.22, "#e0b87e", 2.35);
   chair(g, 9.8, 5.2, Math.PI - 0.4, "#e86aa8", 1.45);
   plantPot(g, -11.4, 0, -7.8, 1.25);
-  return [sway(bunt, 0.015, 0.06, "x")];
+  // ---- extra lived-in props (original): coat hooks + bags, reading corner, storage, ceiling fan,
+  // teacher-desk clutter, sill plants, door. Edges/corners only; centre aisle stays clear for actors.
+  const hookRail = group(g, -11.3, 0, -8.55);
+  box(hookRail, 0, 4.95, 0, 4.6, 0.32, 0.22, "#8a6238");
+  ["#d64533", "#ffb637", "#2ec4b6", "#5b4bc4"].forEach((c, i) => {
+    const hx = -1.7 + i * 1.13;
+    ball(hookRail, hx, 4.95, 0.24, 0.13, "#d9a441", { shadow: false });
+    if (i % 2) { // coat: shoulders + hanging body + sleeves
+      box(hookRail, hx, 3.85, 0.32, 0.95, 1.85, 0.34, c);
+      box(hookRail, hx - 0.58, 3.95, 0.3, 0.3, 1.35, 0.3, shade(c, 0.85), { rz: 0.18 });
+      box(hookRail, hx + 0.58, 3.95, 0.3, 0.3, 1.35, 0.3, shade(c, 0.85), { rz: -0.18 });
+    } else { // school bag on its hook
+      box(hookRail, hx, 3.7, 0.38, 1.0, 1.3, 0.55, c);
+      box(hookRail, hx, 3.95, 0.7, 0.72, 0.62, 0.12, shade(c, 1.3));
+      box(hookRail, hx, 4.52, 0.38, 0.55, 0.3, 0.2, shade(c, 0.7));
+    }
+  });
+  // reading corner, front-left: beanbags, book crate, cushion
+  for (const [bxx, bzz, bc] of [[-11.2, 2.6, "#e86aa8"], [-9.4, 3.9, "#2ec4b6"]] as const) {
+    ball(g, bxx, 0.72, bzz, 1.35, bc, { sy: 0.58 });
+    ball(g, bxx, 1.18, bzz - 0.25, 0.95, shade(bc, 1.12), { sy: 0.5 });
+  }
+  const bookCrate = group(g, -11.5, 0, 5.1, 0.3);
+  box(bookCrate, 0, 0.62, 0, 2.5, 1.25, 1.8, "#b0824f");
+  box(bookCrate, 0, 1.18, 0, 2.65, 0.2, 1.95, "#8a6238");
+  booksRow(bookCrate, -0.15, 1.05, 0, 6);
+  box(g, -8.1, 0.32, 2.2, 1.7, 0.6, 1.7, "#ffb637", { ry: 0.4 });
+  // storage cabinet with labelled boxes, right wall between shelf and cubbies
+  const store = group(g, 12.75, 0, -3.3, -Math.PI / 2);
+  box(store, 0, 3.1, -0.55, 5.2, 6.2, 0.3, "#7a5a34");
+  for (let sh = 0; sh < 3; sh++) {
+    box(store, 0, 0.55 + sh * 2.05, 0, 5.0, 0.22, 1.35, "#a87c48");
+    for (let i = 0; i < 3; i++) {
+      const c = ["#f2b84b", "#7fc8bc", "#e8a8c0", "#a8c8e8", "#b8e0a8", "#f2d492"][(sh * 3 + i) % 6];
+      box(store, -1.65 + i * 1.65, 1.32 + sh * 2.05, 0.05, 1.45, 1.35, 1.15, c);
+      box(store, -1.65 + i * 1.65, 1.45 + sh * 2.05, 0.66, 0.85, 0.5, 0.05, "#fff6dd");
+    }
+  }
+  plantPot(g, 12.55, 6.35, -3.3, 0.95);
+  // stacked spare chairs, back-right corner
+  for (let i = 0; i < 3; i++) chair(g, 13.1, -8.0, Math.PI + i * 0.14, "#2e7fb8", 1.45 + i * 0.62);
+  // teacher-desk clutter: paper stack, hand bell, water bottle, pencil pot
+  box(td, 0.4, 2.92, 0.75, 1.5, 0.22, 1.05, "#ffffff", { ry: 0.18 });
+  box(td, 0.45, 3.06, 0.72, 1.35, 0.08, 0.92, "#ffe9a8", { ry: -0.1 });
+  ball(td, -3.15, 2.98, 0.65, 0.34, "#d9a441", { sy: 0.72 });
+  ball(td, -3.15, 3.3, 0.65, 0.11, "#26303a", { shadow: false });
+  cyl(td, 3.35, 3.35, 0.6, 0.24, 0.28, 1.05, "#3a86c8", { seg: 12 });
+  cyl(td, 3.35, 3.98, 0.6, 0.13, 0.13, 0.24, "#26303a", { seg: 10 });
+  cyl(td, -1.15, 3.12, 0.8, 0.32, 0.27, 0.6, "#d64533", { seg: 12 });
+  for (let i = 0; i < 4; i++)
+    cyl(td, -1.28 + i * 0.17, 3.62, 0.8, 0.045, 0.045, 0.85, ["#ffb637", "#2ec4b6", "#e86aa8", "#5b8cff"][i],
+        { rz: (i - 1.5) * 0.14, seg: 6, shadow: false });
+  // lunch boxes + bottles left on a few pupil desks; dropped papers/ruler at the aisle edge
+  for (const [dx, dz, dc] of [[-6.4, -2.2, "#ff5d73"], [8.1, 1.4, "#2ec4b6"], [-2.9, 5.0, "#ffb637"]] as const) {
+    box(g, dx + 0.75, 2.78, dz - 0.45, 1.05, 0.5, 0.78, dc, { ry: 0.3 });
+    box(g, dx + 0.75, 3.08, dz - 0.45, 0.6, 0.14, 0.3, shade(dc, 0.72), { ry: 0.3 });
+    cyl(g, dx - 1.05, 2.98, dz + 0.55, 0.2, 0.23, 0.9, "#8be9d8", { seg: 10 });
+  }
+  panel(g, 1.7, 0.06, 3.6, 1.05, 0.75, "#ffffff", { rx: -Math.PI / 2, rz: 0.7 });
+  panel(g, -1.9, 0.06, 5.3, 1.05, 0.75, "#ffe9a8", { rx: -Math.PI / 2, rz: -0.4 });
+  box(g, 2.9, 0.09, 1.8, 1.35, 0.07, 0.24, "#f5c542", { ry: 0.8 });
+  // sill plants under two windows + a globe-side atlas stack by the shelf
+  plantPot(g, -12.05, 4.32, -0.6, 0.72);
+  plantPot(g, -12.05, 4.32, 5.0, 0.62);
+  box(g, 9.9, 0.28, -7.9, 1.9, 0.5, 1.45, "#1f7a8c", { ry: 0.22 });
+  box(g, 9.95, 0.75, -7.88, 1.7, 0.44, 1.3, "#d64533", { ry: -0.12 });
+  box(g, 9.9, 1.18, -7.9, 1.5, 0.4, 1.15, "#ffb637", { ry: 0.35 });
+  // classroom door, front-left wall, with a small round window
+  const cDoor = group(g, -12.55, 0, 8.7, Math.PI / 2);
+  doorUnit(cDoor, 0, 0, r.accent, { w: 3.0, h: 6.6, glass: pal.win, sign: p.classText ?? "CLASS 3B" });
+  // ceiling fan (animated): rod fixed, blades spin as a pure function of frame
+  const fan = group(g, 0, 10.5, -2);
+  cyl(fan, 0, 0.55, 0, 0.09, 0.09, 1.1, "#26303a", { seg: 8 });
+  const blades = group(fan, 0, 0, 0);
+  ball(blades, 0, -0.12, 0, 0.52, "#8a6238", { sy: 0.7 });
+  for (let i = 0; i < 4; i++) {
+    const bg = group(blades, 0, 0, 0, (i * Math.PI) / 2);
+    box(bg, 2.15, 0, 0, 3.6, 0.1, 0.95, "#c8a468", { rz: 0.1 });
+  }
+  ball(blades, 0, -0.62, 0, 0.36, glowM("#ffe2b0", r.time === "day" ? 0.7 : 1.5), { shadow: false });
+  return [sway(bunt, 0.015, 0.06, "x"),
+          { object: blades, update: (f) => { blades.rotation.y = f * 0.32; } }];
 };
 
 // ---------------------------------------------------------------- bedroom
@@ -879,7 +939,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams = {}, seed = 1
   const r = resolve(p, seed, "night", "#6d4bc4"), pal = r.pal, g = new THREE.Group();
   scene.add(g);
   const wall = p.wall ?? "#cdbcf2";
-  groundPlane(g, 44, 38, planks("#b0824f", "#7a5a34", 34), [6, 5], 0, -2, 0, 0.75);
+  groundPlane(g, 44, 38, woodCanvas({ base: "#b0824f", dark: "#7a5a34", seed: 34 }), [6, 5], 0, -2, 0, 0.75);
   flatDisc(g, -0.5, 0.8, 5.8, 4.1, matTex(tiles(r.accent, "#ffd6ec", 5, shade(r.accent, 0.7)), [2, 2]), 0.03);
   box(g, 0, 5.75, -9, 29, 11.5, 0.6, plaster(wall, [7, 3], 35));
   box(g, -12.5, 5.75, -2, 0.6, 11.5, 26, plaster(shade(wall, 0.94), [6, 3], 36));
@@ -926,13 +986,13 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams = {}, seed = 1
   box(win, 0, 0, 0.18, 0.18, 6.7, 0.1, "#ffffff");
   box(win, 0, 0.6, 0.18, 5.9, 0.18, 0.1, "#ffffff");
   box(win, 0, -3.85, 0.3, 7.1, 0.26, 0.8, "#ffffff");
-  for (const s of [-1, 1]) box(win, s * 3.35, 0.25, 0.42, 1.25, 7.6, 0.2, matTex(stripes(r.accent, shade(r.accent, 0.75), 7), [1, 2]));
+  for (const s of [-1, 1]) box(win, s * 3.35, 0.25, 0.42, 1.25, 7.6, 0.2, fabricMaterial({ base: r.accent, accent: shade(r.accent, 0.75), stripes: 8, repeat: [1, 2] }));
   cyl(win, 0, 4.05, 0.45, 0.09, 0.09, 8.6, "#d9a441", { rz: Math.PI / 2, seg: 8 });
   plantPot(g, 5.4, 3.05, -8.15, 0.8);
   // bed (mid left): frame, headboard, star blanket, pillow, plush
   const bed = group(g, -5.6, 0, -4.4, 0.06);
   box(bed, 0, 1.15, 0, 6.4, 1.5, 10.4, "#7a5a9e");
-  box(bed, 0, 3.4, -5.15, 6.6, 5.6, 0.55, matTex(planks("#8a6ab8", "#5f4484", 44), [2, 1.6]));
+  box(bed, 0, 3.4, -5.15, 6.6, 5.6, 0.55, woodMaterial({ base: "#8a6ab8", dark: "#5f4484", seed: 44, repeat: [2, 1.6] }));
   for (let i = 0; i < 4; i++) ball(bed, -2.4 + i * 1.6, 6.35, -5.15, 0.34, "#ffb637", { shadow: false });
   const blanketCanvas = tex(512, 512, (ctx) => {
     ctx.fillStyle = p.blanket ?? "#12808c"; ctx.fillRect(0, 0, 512, 512);
@@ -976,7 +1036,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams = {}, seed = 1
   poster(g, 0.6, 7.6, -8.66, 3.4, 4.5, p.posterText ?? "DREAM BIG", ["REACH THE STARS"], { motif: "star", accent: r.accent, tilt: 0.015 });
   poster(g, -3.6, 7.9, -8.66, 2.5, 3.3, "MY TOWN", ["EST. TODAY"], { motif: "sun", accent: "#e86aa8", tilt: -0.03 });
   const ward = group(g, 12.1, 0, -7.6, -0.1);
-  box(ward, 0, 4.6, 0, 5.4, 9.2, 2.2, matTex(planks("#9a7ac8", "#6d4bc4", 50), [2, 3]));
+  box(ward, 0, 4.6, 0, 5.4, 9.2, 2.2, woodMaterial({ base: "#9a7ac8", dark: "#6d4bc4", seed: 50, vertical: true, repeat: [2, 1.6] }));
   box(ward, 0, 4.6, 1.13, 0.14, 8.6, 0.08, "#5f4484");
   for (const s of [-1, 1]) ball(ward, s * 0.42, 4.6, 1.22, 0.17, "#ffb637", { shadow: false });
   const toy = group(g, 11.3, 0, 1.8, -0.4);
@@ -996,6 +1056,106 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams = {}, seed = 1
   booksRow(g, -8.6, 0.05, 3.4, 5, 0.5);
   ball(g, 6.8, 0.85, 3.6, 0.85, "#ff8c42");
   panel(g, 6.8, 0.86, 4.46, 1.15, 0.34, "#ffffff", { shadow: false });
+  // ---- extra lived-in props (original): dresser + photos, wall shelves, laundry, bag, shoes,
+  // floor cushion + open book, star pendant, wardrobe mirror, toy blocks. Edges only; centre stays clear.
+  const dresser = group(g, 2.7, 0, -8.05);
+  box(dresser, 0, 1.75, 0, 4.9, 3.5, 1.75, woodMaterial({ base: "#a888d8", dark: "#7a5aa8", seed: 53, repeat: [2, 1.4] }));
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) {
+    box(dresser, -1.22 + col * 2.44, 0.78 + row * 1.08, 0.92, 2.2, 0.92, 0.1, shade("#a888d8", row % 2 ? 1.1 : 0.94));
+    ball(dresser, -1.22 + col * 2.44, 0.78 + row * 1.08, 1.06, 0.14, "#ffb637", { shadow: false });
+  }
+  box(dresser, 0, 3.6, 0, 5.15, 0.22, 1.95, "#8a6ab8");
+  // dresser-top life: photo frames, brush, bottles, jewellery box, small plant
+  for (const [fx, fc] of [[-1.85, "#8be9d8"], [-0.95, "#ffd6ec"]] as const) {
+    box(dresser, fx, 4.35, -0.45, 0.95, 1.25, 0.1, "#5f4484", { rx: -0.1 });
+    panel(dresser, fx, 4.35, -0.38, 0.74, 1.04, fc, { rx: -0.1 });
+    ball(dresser, fx, 4.62, -0.3, 0.2, "#ffb637", { shadow: false });
+  }
+  box(dresser, 0.35, 3.82, 0.35, 1.15, 0.16, 0.4, "#e86aa8", { ry: 0.5 });
+  for (let i = 0; i < 5; i++) box(dresser, 0.02 + i * 0.17, 3.95, 0.52 - i * 0.08, 0.07, 0.22, 0.07, "#c45a7a", { shadow: false });
+  cyl(dresser, 1.35, 4.05, -0.3, 0.2, 0.24, 0.68, "#8be9d8", { seg: 10 });
+  cyl(dresser, 1.85, 3.95, 0.15, 0.17, 0.2, 0.5, "#ff8fa3", { seg: 10 });
+  box(dresser, 2.05, 3.9, -0.55, 0.95, 0.42, 0.7, "#d64533");
+  ball(dresser, 2.05, 4.18, -0.55, 0.13, "#ffd166", { shadow: false });
+  plantPot(g, 0.15, 3.72, -8.55, 0.62);
+  // framed photos + calendar on the back wall above the dresser
+  poster(g, 0.6, 5.35, -8.66, 2.3, 2.9, "MAY", ["3  •  7"], { motif: "star", accent: "#12808c", tilt: 0.02 });
+  for (const [fx, fy, fc] of [[2.6, 5.9, "#ffe9a8"], [4.15, 5.55, "#cdeffd"]] as const) {
+    box(g, fx, fy, -8.62, 1.35, 1.65, 0.12, "#5f4484");
+    panel(g, fx, fy, -8.54, 1.12, 1.42, fc);
+    ball(g, fx - 0.22, fy + 0.32, -8.48, 0.22, "#ffb637", { shadow: false });
+    box(g, fx, fy - 0.42, -8.48, 0.95, 0.34, 0.05, "#57ab5e");
+  }
+  // wall shelves on the left wall: books, trophy, plant, toy rocket
+  const wallShelf = group(g, -12.05, 0, -3.4, Math.PI / 2);
+  for (let sh = 0; sh < 2; sh++) {
+    box(wallShelf, 0, 5.1 + sh * 2.1, 0.55, 5.4, 0.22, 1.25, "#8a6ab8");
+    for (const s of [-1, 1]) box(wallShelf, s * 2.35, 4.72 + sh * 2.1, 0.35, 0.18, 0.6, 0.75, "#5f4484");
+  }
+  booksRow(wallShelf, -1.35, 5.22, 0.55, 7);
+  cyl(wallShelf, 1.55, 5.85, 0.55, 0.42, 0.24, 0.85, "#d9a441", { seg: 14 }); // trophy cup
+  cyl(wallShelf, 1.55, 5.35, 0.55, 0.14, 0.3, 0.3, "#b8862e", { seg: 10 });
+  for (const s of [-1, 1]) {
+    const ear = place(wallShelf, new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.07, 8, 16, Math.PI), M("#d9a441", 0.45)),
+      1.55 + s * 0.42, 5.95, 0.55, { rz: s * Math.PI / 2 });
+    ear.castShadow = true;
+  }
+  plantPot(wallShelf, 2.35, 5.22, 0.55, 0.66);
+  const rocket = group(wallShelf, -1.9, 7.32, 0.55, 0.3);
+  cyl(rocket, 0, 0.75, 0, 0.34, 0.42, 1.5, "#e8ecec", { seg: 14 });
+  cone(rocket, 0, 1.85, 0, 0.36, 0.75, "#d64533", { seg: 14 });
+  ball(rocket, 0, 1.05, 0.38, 0.19, "#3a86c8", { shadow: false });
+  for (let i = 0; i < 3; i++) box(rocket, Math.cos(i * 2.1) * 0.48, 0.28, Math.sin(i * 2.1) * 0.48, 0.14, 0.62, 0.5, "#d64533", { ry: -i * 2.1 });
+  booksRow(wallShelf, 0.9, 7.32, 0.55, 6);
+  ball(wallShelf, 2.4, 7.85, 0.55, 0.5, "#5b8cff"); // mini globe
+  ball(wallShelf, 2.25, 8.0, 0.92, 0.26, "#57ab5e", { shadow: false });
+  // wardrobe mirror + a scarf over the toy box
+  box(g, 11.05, 4.9, -6.42, 1.9, 5.4, 0.12, "#5f4484", { ry: -0.1 });
+  panel(g, 11.05, 4.9, -6.34, 1.62, 5.1, M("#bfe3f7", 0.08, { metalness: 0.35 }), { ry: -0.1 });
+  box(g, 10.15, 2.35, 2.5, 0.55, 1.5, 1.15, "#ffb637", { ry: -0.4, rz: 0.12 });
+  // laundry basket with clothes, front-left; shoes by the door
+  const laundry = group(g, -9.9, 0, 4.9, 0.4);
+  cyl(laundry, 0, 1.0, 0, 1.35, 1.05, 2.0, "#7fc8bc", { seg: 18 });
+  cyl(laundry, 0, 2.02, 0, 1.42, 1.42, 0.18, "#12808c", { seg: 18 });
+  ball(laundry, -0.45, 2.25, 0.2, 0.62, "#ffd6ec", { sy: 0.7 });
+  ball(laundry, 0.5, 2.3, -0.25, 0.58, "#8be9d8", { sy: 0.7 });
+  box(laundry, 1.25, 1.55, 0.45, 0.5, 1.6, 0.95, "#ffb637", { rz: 0.22 });
+  for (const s of [-1, 1]) {
+    box(g, -11.15, 0.32, 5.6 + s * 0.62, 1.15, 0.55, 0.95, "#26303a", { ry: 0.5 + s * 0.14 });
+    box(g, -10.75, 0.62, 5.6 + s * 0.62, 0.75, 0.34, 0.8, "#d64533", { ry: 0.5 + s * 0.14 });
+  }
+  // school bag by the desk, floor cushion + open book + mug on the rug, toy blocks front-right
+  const sBag = group(g, 11.15, 0, -1.75, -0.55);
+  box(sBag, 0, 0.95, 0, 1.65, 1.9, 0.95, "#12808c");
+  box(sBag, 0, 1.25, 0.53, 1.15, 1.0, 0.14, "#ffb637");
+  box(sBag, 0, 2.08, 0, 0.9, 0.36, 0.34, "#0b5a63");
+  for (const s of [-1, 1]) box(sBag, s * 0.48, 1.15, -0.55, 0.24, 1.5, 0.14, "#0b5a63");
+  cyl(sBag, 0.95, 0.75, 0.2, 0.22, 0.25, 1.0, "#ff8fa3", { seg: 10 });
+  ball(g, 5.4, 0.55, 4.8, 1.5, r.accent, { sy: 0.42 });
+  ball(g, 5.4, 0.92, 4.8, 1.05, shade(r.accent, 1.18), { sy: 0.4 });
+  const openBook = group(g, 1.9, 0.14, 3.1, 0.45);
+  box(openBook, -0.62, 0.1, 0, 1.25, 0.12, 1.7, "#fff6dd", { rz: 0.13 });
+  box(openBook, 0.62, 0.1, 0, 1.25, 0.12, 1.7, "#fffdf4", { rz: -0.13 });
+  box(openBook, 0, 0.02, 0, 2.6, 0.08, 1.85, "#5b4bc4");
+  for (let i = 0; i < 3; i++) {
+    box(openBook, -0.62, 0.22, -0.45 + i * 0.45, 0.85, 0.04, 0.13, "#9aa3ab", { rz: 0.13, shadow: false });
+    box(openBook, 0.62, 0.22, -0.45 + i * 0.45, 0.85, 0.04, 0.13, "#9aa3ab", { rz: -0.13, shadow: false });
+  }
+  cyl(g, 3.35, 0.36, 2.35, 0.34, 0.29, 0.62, "#e86aa8", { seg: 12 });
+  const blockCols = ["#d64533", "#ffb637", "#2ec4b6", "#5b8cff", "#e86aa8"];
+  blockCols.forEach((c, i) => {
+    box(g, 8.3 + (i % 3) * 0.95, 0.45 + Math.floor(i / 3) * 0.92, 4.5 - Math.floor(i / 3) * 0.3,
+        0.88, 0.88, 0.88, c, { ry: i * 0.4 });
+  });
+  // star pendant over the rug (warm practical; pairs with the bedside lamp)
+  cyl(g, -1.5, 10.85, -1.2, 0.05, 0.05, 1.5, "#26303a", { seg: 6 });
+  ball(g, -1.5, 9.95, -1.2, 0.62, glowM("#ffd166", r.time === "day" ? 0.55 : 1.45), { shadow: false });
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    cone(g, -1.5 + Math.cos(a) * 0.78, 9.95 + Math.sin(a) * 0.78, -1.2, 0.3, 0.72,
+         glowM("#ffd166", r.time === "day" ? 0.5 : 1.3), { rz: a - Math.PI / 2, seg: 8, shadow: false });
+  }
+  halo(g, -1.5, 9.95, -1.2, 3.6, "#ffd166", r.time === "day" ? 0.06 : 0.32);
   return [sway(fairy, 0.012, 0.05, "x")];
 };
 
@@ -1007,7 +1167,7 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
   const r = resolve(p, seed, "dusk", "#c0392b"), pal = r.pal, g = new THREE.Group();
   scene.add(g);
   groundPlane(g, 110, 30, paving("#c9b18c", "#8a7452", 51), [18, 5], 0, -7, 0, 0.8);
-  groundPlane(g, 110, 14, speckle("#39434f", ["#4b5a6e", "#2a3442", "#5d6b7a"], 4600, 52, 2.4), [14, 3], 0, 8, -0.02, 0.45);
+  groundPlane(g, 110, 14, roadCanvas({ base: "#39434f", dark: "#2a3442", seed: 52 }), [14, 3], 0, 8, -0.02, 0.45);
   box(g, 0, 0.14, 1.4, 110, 0.3, 0.7, "#9aa3ab");
   for (let i = -7; i <= 7; i++) box(g, i * 4.6, 0.015, 7.6, 2.4, 0.03, 0.34, "#f5c542", { shadow: false });
   if (r.time === "rain" || r.rain) { puddle(g, -5, 3.4, 2.8, 1.1, pal); puddle(g, 7.5, 5.2, 3.4, 1.3, pal, "#ffb37a"); }
@@ -1033,7 +1193,7 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
     const h = centre ? 13.5 : 11 + hash01(i, r.seed) * 2.4;
     box(shop, 0, h / 2, 0, 12.2, h, 7, plaster(p.wall && centre ? p.wall : shopCols[i % shopCols.length], [3, h / 4], 54 + i));
     for (const s of [-1, 1]) box(shop, 0, h + 1.15, s * 1.75, 13, 0.32, 4.6,
-      matTex(stripes(p.roof ?? "#8a4a3a", "#6e3a2e", 14), [3, 1]), { rx: s * 0.52 });
+      roofMaterial({ base: p.roof ?? "#8a4a3a", repeat: [3.5, 1.2] }), { rx: s * 0.52 });
     sign(shop, 0, 8.6, 3.62, centre ? 10.6 : 9.2, 1.9, name,
          { sub: centre ? p.subText ?? "OPEN LATE" : undefined, bg: centre ? "#26303a" : shade(awnCols[i % awnCols.length], 0.72),
            accent: "#ffb637", glow: pal.lampGlow > 0.5 ? 1.14 : 1 });
@@ -1044,7 +1204,7 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
     box(shop, -2.3, 3.1, 3.76, 0.16, 5.1, 0.08, "#26303a", { shadow: false });
     doorUnit(shop, 3.9, 3.56, awnCols[i % awnCols.length], { w: 2.7, h: 5.9, glass: pal.win });
     const awn = box(shop, -0.4, 6.55, 5.15, 11.4, 0.2, 3.6,
-      matTex(stripes(awnCols[i % awnCols.length], "#fff6ee", 12), [2.4, 1]), { rx: 0.42 });
+      fabricMaterial({ base: awnCols[i % awnCols.length], accent: "#fff6ee", stripes: 12, repeat: [2.4, 1] }), { rx: 0.42 });
     awn.castShadow = true;
     for (let j = 0; j < 3; j++)
       windowUnit(shop, -4 + j * 4, h - 2.1, 3.56, 2.1, 2.7, pal,
@@ -1056,7 +1216,7 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
   const tank = group(g, -19, 0, -17);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(tank, sx * 1.7, 4.5, sz * 1.7, 0.14, 0.14, 9, "#5d6b7a", { seg: 7 });
   cyl(tank, 0, 10.8, 0, 2.7, 2.7, 3.8, "#26303a", { seg: 18 });
-  cone(tank, 0, 13.6, 0, 3, 1.9, "#8a4a3a", { seg: 18 });
+  cone(tank, 0, 13.6, 0, 3, 1.9, roofMaterial({ base: "#8a4a3a", repeat: [5, 1.5] }), { seg: 18 });
   cyl(g, 20, 15.5, -16, 0.07, 0.07, 7, "#26303a", { seg: 6 });
   for (let i = 0; i < 3; i++) box(g, 20, 17.4 + i * 0.85, -16, 3.4 - i * 0.8, 0.1, 0.1, "#26303a", { shadow: false });
   tree(g, -13.2, -8.6, 1.05, r.seed + 8); tree(g, 13.4, -8.4, 0.95, r.seed + 9);
@@ -1065,15 +1225,15 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
     const q = group(g, x, 0, z, ry);
     for (const sx of [-3.1, 3.1]) for (const sz of [-1.7, 1.7])
       cyl(q, sx, 2.9, sz, 0.13, 0.16, 5.8, "#6a4a32", { seg: 9 });
-    box(q, 0, 6.15, 0, 7.8, 0.24, 4.9, matTex(stripes(canopy, "#fff6ee", 10), [2, 1]), { rx: 0.16 });
-    box(q, 0, 5.55, 2.32, 7.8, 0.75, 0.14, matTex(stripes(canopy, "#fff6ee", 10), [2, 0.4]));
+    box(q, 0, 6.15, 0, 7.8, 0.24, 4.9, fabricMaterial({ base: canopy, accent: "#fff6ee", stripes: 10, repeat: [2, 1] }), { rx: 0.16 });
+    box(q, 0, 5.55, 2.32, 7.8, 0.75, 0.14, fabricMaterial({ base: canopy, accent: "#fff6ee", stripes: 10, repeat: [2, 0.4] }));
     sign(q, 0, 6.68, 1.55, 5.6, 1.15, label, { bg: "#26303a", accent: "#ffb637", glow: pal.lampGlow > 0.5 ? 1.12 : 1 });
     table(q, 0, 0.4, 6.8, 3.4, 0, "#a87c48", 2.35);
     crateFruit(q, -2.2, 2.48, 0.2, "#ff8c42", 0.1, 0.92);
     crateFruit(q, 0.15, 2.48, 0.75, "#e63946", -0.08, 0.92);
     crateFruit(q, 2.45, 2.48, 0.1, "#a8e063", 0.14, 0.92);
     for (let i = 0; i < 3; i++) { // sacks of grain/rice
-      ball(q, -2.6 + i * 2.5, 0.85, 2.5, 1.02, ["#e8d8b8", "#d9c39a", "#c9a86a"][i], { sy: 0.82 });
+      ball(q, -2.6 + i * 2.5, 0.85, 2.5, 1.02, fabricMaterial({ base: ["#e8d8b8", "#d9c39a", "#c9a86a"][i], repeat: [2, 2] }), { sy: 0.82 }); // grain sacks
       cyl(q, -2.6 + i * 2.5, 1.72, 2.5, 0.62, 0.78, 0.4, shade("#e8d8b8", 0.85), { seg: 12 });
     }
     for (let i = 0; i < 3; i++)
@@ -1104,7 +1264,7 @@ export const buildShopStreet = (scene: THREE.Scene, p: ShopStreetParams = {}, se
   poster(pole, 0.15, 2.5, 0.24, 1.7, 2.3, "SALE", ["TODAY ONLY"], { motif: "sun", accent: "#12808c", tilt: -0.06 });
   crateFruit(g, -10.8, 0, 3.4, "#ffd166", 0.4, 1.15);
   crateFruit(g, 11.2, 0, 3.1, "#e63946", -0.35, 1.15);
-  cyl(g, 6.4, 0.75, 3.8, 0.95, 0.7, 1.5, matTex(stripes("#c9a86a", "#a87c48", 9), [3, 1]), { seg: 14 });
+  cyl(g, 6.4, 0.75, 3.8, 0.95, 0.7, 1.5, fabricMaterial({ base: "#c9a86a", accent: "#a87c48", stripes: 10, repeat: [3, 1] }), { seg: 14 });
   ball(g, 6.4, 1.62, 3.8, 0.72, "#ff8c42", { sy: 0.6 });
   bin(g, -13.6, 2.6, "#12808c");
   bench(g, 0, -6.9, 0, "#8a5a34", "#26303a");
@@ -1144,7 +1304,7 @@ export const buildHospitalCorridor = (scene: THREE.Scene, p: HospitalParams = {}
        { sub: p.subText ?? "KEEP CLEAR", bg: "#8c1f28", fg: "#ffffff", accent: "#ffffff", glow: night ? 1.3 : 1.1 });
   for (const s of [-1, 1]) {
     const d = group(g, s * 2.05, 0, -24.15);
-    box(d, 0, 3.4, 0, 3.9, 6.8, 0.3, matTex(planks(r.accent, shade(r.accent, 0.62), 59), [1.4, 2.4]));
+    box(d, 0, 3.4, 0, 3.9, 6.8, 0.3, woodMaterial({ base: r.accent, seed: 59, vertical: true, repeat: [1.2, 1] }));
     const port = cyl(d, 0, 4.9, 0.2, 0.85, 0.85, 0.14, glowM(pal.win, night ? 1.5 : 1.05), { rx: Math.PI / 2, seg: 22 });
     port.castShadow = false;
     cyl(d, 0, 4.9, 0.16, 0.98, 0.98, 0.1, "#e8e2d4", { rx: Math.PI / 2, seg: 22 });
@@ -1196,7 +1356,7 @@ export const buildHospitalCorridor = (scene: THREE.Scene, p: HospitalParams = {}
   box(iv, 0.72, 5.55, 0.02, 0.52, 0.75, 0.32, "#8be9d8");
   const trolley = group(g, -6.4, 0, -14.5, 0.12);
   box(trolley, 0, 2.35, 0, 3.1, 0.5, 7.6, "#eef4ee");
-  box(trolley, 0, 2.72, 0.7, 2.9, 0.34, 5.6, matTex(stripes("#7fc8bc", "#eef4ee", 8), [1.6, 2.4]));
+  box(trolley, 0, 2.72, 0.7, 2.9, 0.34, 5.6, fabricMaterial({ base: "#7fc8bc", accent: "#eef4ee", stripes: 8, repeat: [1.6, 2.4] }));
   box(trolley, 0, 2.85, -2.9, 2.2, 0.55, 1.5, "#ffffff");
   box(trolley, 0, 1.5, 0, 2.5, 0.3, 6.4, "#9aa3ab");
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) ball(trolley, sx * 1.25, 0.42, sz * 3.1, 0.42, "#26303a");
@@ -1335,8 +1495,8 @@ export const buildChurchHall = (scene: THREE.Scene, p: ChurchHallParams = {}, se
   const r = resolve(p, seed, "dusk", "#6d28a8"), pal = r.pal, g = new THREE.Group();
   scene.add(g);
   const wall = p.wall ?? "#f4e8d4";
-  groundPlane(g, 46, 44, planks("#a87c48", "#6e4f2a", 63), [7, 7], 0, -4, 0, 0.65);
-  box(g, 0, 0.06, -3.5, 3.6, 0.12, 27, matTex(stripes("#a51f2d", "#8c1a26", 5), [1, 9])); // aisle carpet
+  groundPlane(g, 46, 44, woodCanvas({ base: "#a87c48", dark: "#6e4f2a", seed: 63 }), [7, 7], 0, -4, 0, 0.65);
+  box(g, 0, 0.06, -3.5, 3.6, 0.12, 27, fabricMaterial({ base: "#a51f2d", accent: "#8c1a26", stripes: 6, repeat: [1, 9] })); // aisle carpet
   box(g, 0, 0.13, -3.5, 0.28, 0.05, 27, "#d9a441", { shadow: false });
   box(g, 0, 7, -16, 34, 14, 0.6, plaster(wall, [8, 3.4], 64));
   for (const s of [-1, 1]) {
@@ -1381,11 +1541,11 @@ export const buildChurchHall = (scene: THREE.Scene, p: ChurchHallParams = {}, se
   sign(g, 0, 4.55, -15.55, 15.5, 2.2, p.signText ?? "HARVEST THANKSGIVING",
        { sub: p.subText ?? "ALL ARE WELCOME", bg: shade(r.accent, 0.72), fg: "#fff6dd", accent: "#ffd166", glow: 1.08 });
   // stage, pulpit, lectern, piano, drums, mic stands, choir chairs, flowers
-  box(g, 0, 0.55, -13.2, 24, 1.1, 5.6, matTex(planks("#8a6238", "#5f4224", 72), [6, 1.6]));
+  box(g, 0, 0.55, -13.2, 24, 1.1, 5.6, woodMaterial({ base: "#8a6238", dark: "#5f4224", seed: 72, repeat: [6, 1.6] }));
   box(g, 0, 1.14, -10.55, 24, 0.14, 0.5, "#d9a441", { shadow: false });
   for (let i = 0; i < 2; i++) box(g, -8.5 + i * 17, 0.28, -9.9, 3.6, 0.56, 1.1, "#a87c48");
   const pulpit = group(g, -3.4, 1.1, -12.6);
-  box(pulpit, 0, 2.5, 0, 2.9, 5, 2.2, matTex(planks("#7a4a2a", "#52301a", 73), [1.4, 2.2]));
+  box(pulpit, 0, 2.5, 0, 2.9, 5, 2.2, woodMaterial({ base: "#7a4a2a", dark: "#52301a", seed: 73, vertical: true, repeat: [1.2, 1.2] }));
   box(pulpit, 0, 5.15, 0.25, 3.4, 0.34, 2.7, "#8a6238", { rx: -0.18 });
   box(pulpit, -0.55, 5.55, 0.42, 1.05, 0.18, 1.45, "#ffffff", { rx: -0.18, ry: 0.12 });
   box(pulpit, 0.55, 5.55, 0.42, 1.05, 0.18, 1.45, "#fff6dd", { rx: -0.18, ry: -0.12 });
@@ -1424,8 +1584,8 @@ export const buildChurchHall = (scene: THREE.Scene, p: ChurchHallParams = {}, se
   // pews in two banks with hymn books; aisle stays clear for actors
   const pew = (x: number, z: number) => {
     const q = group(g, x, 0, z);
-    box(q, 0, 1.55, 0, 9.6, 0.34, 1.9, matTex(planks("#9a6a42", "#6e4a2a", 76), [4, 1]));
-    box(q, 0, 3.05, -1.05, 9.6, 2.5, 0.3, matTex(planks("#8a5a34", "#5f3c20", 77), [4, 1.2]), { rx: -0.09 });
+    box(q, 0, 1.55, 0, 9.6, 0.34, 1.9, woodMaterial({ base: "#9a6a42", dark: "#6e4a2a", seed: 76, repeat: [4, 1] }));
+    box(q, 0, 3.05, -1.05, 9.6, 2.5, 0.3, woodMaterial({ base: "#8a5a34", dark: "#5f3c20", seed: 77, repeat: [4, 1.2] }), { rx: -0.09 });
     for (const s of [-1, 1]) {
       box(q, s * 4.65, 1.85, 0, 0.42, 3.7, 2.6, "#7a4a2a");
       ball(q, s * 4.65, 3.95, -0.95, 0.34, "#d9a441", { shadow: false });
@@ -1459,7 +1619,7 @@ export const buildChurchHall = (scene: THREE.Scene, p: ChurchHallParams = {}, se
   stringLights(g, [-14.8, 12.4, -6], [14.8, 12.4, -6], pal, 1.5);
   // foreground: pew backs frame the aisle, offering basket + dropped hymn book
   pew(-8.4, 7.6); pew(8.4, 7.6);
-  cyl(g, 3.1, 0.62, 4.6, 1.05, 0.78, 1.25, matTex(stripes("#c9a86a", "#a87c48", 9), [3, 1]), { seg: 14 });
+  cyl(g, 3.1, 0.62, 4.6, 1.05, 0.78, 1.25, fabricMaterial({ base: "#c9a86a", accent: "#a87c48", stripes: 10, repeat: [3, 1] }), { seg: 14 });
   ball(g, 3.1, 1.32, 4.6, 0.78, "#7fc46a", { sy: 0.45 });
   box(g, -2.7, 0.22, 3.4, 1.1, 0.4, 1.5, "#a51f2d", { ry: 0.55 });
   plantPot(g, -13.8, 0, 5.8, 1.35);

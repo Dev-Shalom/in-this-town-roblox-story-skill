@@ -5,12 +5,15 @@ export type Eyes = "open" | "closedWavy" | "arcs" | "hollow" | "halfLid" | "chev
 export type Brows = "none" | "angry" | "worried" | "oneArch" | "raised" | "sad" | "confused" | "flat" | "evil";
 export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "teethGrid" | "zigzag" | "smileU" | "wideU" | "o" | "scream" | "wavy"
   | "closed" | "smallO" | "ee" | "evilGrin"; // closed/smallO/ee are lip-sync visemes (m-b-p / w-oo / ee-s), evilGrin is expression-only
-export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; sweat?: boolean; zzz?: boolean };
-/** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
-export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
+export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean; tears?: boolean; sweat?: boolean; freckles?: boolean; zzz?: boolean };
+/** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look,
+ *  and face details (sweat/tears/freckles) forced on or off whatever the expression says */
+export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number]; sweat?: boolean; tears?: boolean; freckles?: boolean };
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
 const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots", "wide"];
-export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "");
+export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "")
+  + (o?.sweat === undefined ? "" : o.sweat ? "S" : "s") + (o?.tears === undefined ? "" : o.tears ? "T" : "t")
+  + (o?.freckles === undefined ? "" : o.freckles ? "F" : "f");
 
 export const EXPRESSIONS: Record<string, FaceSpec> = {
   // plain-language emotions (the names a shot author reaches for first)
@@ -37,21 +40,21 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   worried: { eyes: "open", brows: "worried", mouth: "frown", look: [0.03, 0] }, // E10
   disgust: { eyes: "chevron", mouth: "o", cheeks: true }, // E11
   scream: { eyes: "open", mouth: "scream" }, // E12
-  nervous: { eyes: "open", brows: "worried", mouth: "zigzag" }, // E13
+  nervous: { eyes: "open", brows: "worried", mouth: "zigzag", sweat: true }, // E13
   grittedAngry: { eyes: "open", brows: "angry", mouth: "teethGrid" }, // E14
-  happyArcs: { eyes: "arcs", mouth: "smileU" }, // E15
-  dotSmile: { eyes: "dots", mouth: "wideU" }, // E16
+  happyArcs: { eyes: "arcs", mouth: "smileU", freckles: true }, // E15
+  dotSmile: { eyes: "dots", mouth: "wideU", freckles: true }, // E16
   eyesClosedTalk: { eyes: "lines", mouth: "smallD" },
   mouthSmall: { eyes: "open", mouth: "o" },
   // story-beat additions: the feelings town stories actually turn on
   proud: { eyes: "open", brows: "raised", mouth: "smirk", look: [0, -0.02] },
   determined: { eyes: "open", brows: "angry", mouth: "dash" },
-  relieved: { eyes: "arcs", brows: "raised", mouth: "smileU" },
-  embarrassed: { eyes: "dots", brows: "worried", mouth: "wavy", look: [0.05, 0.04], cheeks: true },
+  relieved: { eyes: "arcs", brows: "raised", mouth: "smileU", freckles: true },
+  embarrassed: { eyes: "dots", brows: "worried", mouth: "wavy", look: [0.05, 0.04], cheeks: true, sweat: true, freckles: true },
   suspicious: { eyes: "halfLid", brows: "oneArch", mouth: "dash", look: [0.05, 0] },
-  lovestruck: { eyes: "arcs", brows: "raised", mouth: "bigD", cheeks: true },
-  dizzy: { eyes: "chevron", brows: "confused", mouth: "zigzag" },
-  pleading: { eyes: "wide", brows: "sad", mouth: "smallO", look: [0, -0.03] },
+  lovestruck: { eyes: "arcs", brows: "raised", mouth: "bigD", cheeks: true, freckles: true },
+  dizzy: { eyes: "chevron", brows: "confused", mouth: "zigzag", sweat: true },
+  pleading: { eyes: "wide", brows: "sad", mouth: "smallO", look: [0, -0.03], tears: true },
 };
 
 /** The canonical 17 expressions every shot author picks from first (one per actor per shot, minimum).
@@ -89,10 +92,21 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
   if (opts.look) spec.look = opts.look;
-  const crying = !!base.tears;
+  if (opts.sweat !== undefined) spec.sweat = opts.sweat;
+  if (opts.tears !== undefined) spec.tears = opts.tears;
+  if (opts.freckles !== undefined) spec.freckles = opts.freckles;
   const P = (u: number) => u * S;
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
   for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
+  if (spec.freckles) { // a dusting across the nose bridge and cheeks, under everything else; fixed pattern, same face every render
+    g.fillStyle = "rgba(122,72,40,0.52)";
+    const dots: [number, number, number][] = [
+      [0.44, 0.615, 0.007], [0.475, 0.6, 0.008], [0.51, 0.605, 0.007], [0.545, 0.618, 0.008], [0.49, 0.63, 0.006],
+      [0.3, 0.63, 0.008], [0.345, 0.655, 0.007], [0.275, 0.675, 0.006], [0.385, 0.64, 0.006], [0.325, 0.7, 0.006],
+      [0.7, 0.63, 0.008], [0.655, 0.655, 0.007], [0.725, 0.675, 0.006], [0.615, 0.64, 0.006], [0.675, 0.7, 0.006],
+    ];
+    for (const [x, y, r] of dots) { g.beginPath(); g.arc(P(x), P(y), P(r), 0, Math.PI * 2); g.fill(); }
+  }
   g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 0.02 * S; g.lineCap = "round"; g.beginPath(); g.moveTo(P(0.47), P(0.645)); g.quadraticCurveTo(P(0.5), P(0.67), P(0.53), P(0.645)); g.stroke();
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
@@ -106,7 +120,6 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
       case "open":
         g.fillStyle=INK;g.beginPath();g.ellipse(P(cx+lx),P(ey+ly+.032),P(.056),P(.096),.06*side,0,Math.PI*2);g.fill();
         g.fillStyle="#fff";g.beginPath();g.arc(P(cx+lx-.012),P(ey+ly-.009),P(.014),0,Math.PI*2);g.fill();
-        if(crying){g.fillStyle="#75cefe";g.beginPath();g.roundRect(P(cx-.026),P(.548),P(.055),P(.27),P(.026));g.fill();}
         g.fillStyle=INK;
         break;
       case "hollow":
@@ -169,6 +182,21 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     }
     g.lineWidth = lw;
   });
+
+  if (spec.tears) { // glossy streak from under each eye down the cheek, droplet gathering at the end; any eye type
+    for (const cx of ex) {
+      g.fillStyle = "rgba(117,206,254,0.88)"; g.beginPath();
+      g.moveTo(P(cx - 0.024), P(0.545));
+      g.quadraticCurveTo(P(cx - 0.03), P(0.68), P(cx - 0.016), P(0.79));
+      g.quadraticCurveTo(P(cx), P(0.83), P(cx + 0.016), P(0.79));
+      g.quadraticCurveTo(P(cx + 0.03), P(0.68), P(cx + 0.024), P(0.545));
+      g.quadraticCurveTo(P(cx), P(0.525), P(cx - 0.024), P(0.545));
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,255,255,0.75)"; g.beginPath();
+      g.ellipse(P(cx - 0.009), P(0.66), P(0.006), P(0.055), 0, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = INK;
+  }
 
   const mx = 0.5, my = 0.85;
   const openD = (w: number, h: number) => {
@@ -238,13 +266,24 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     g.beginPath(); g.arc(P(0.3), P(0.8), P(0.035), Math.PI * 0.6, Math.PI * 1.4); g.stroke();
     g.beginPath(); g.arc(P(0.7), P(0.8), P(0.035), -Math.PI * 0.4, Math.PI * 0.4); g.stroke();
   }
-  if (base.sweat) { // one sweat drop flying off the viewer's right temple
-    g.fillStyle = "#75cefe"; g.beginPath();
-    g.moveTo(P(0.875), P(0.2)); g.quadraticCurveTo(P(0.915), P(0.29), P(0.9), P(0.335));
-    g.quadraticCurveTo(P(0.875), P(0.37), P(0.85), P(0.335)); g.quadraticCurveTo(P(0.835), P(0.29), P(0.875), P(0.2));
-    g.fill(); g.fillStyle = INK;
+  if (spec.sweat) { // drops flying off both temples plus a bead on the forehead, each with a highlight
+    const drop = (x: number, y: number, s: number, tilt: number) => {
+      g.save(); g.translate(P(x), P(y)); g.rotate(tilt);
+      g.fillStyle = "#75cefe"; g.beginPath();
+      g.moveTo(0, P(-0.085 * s)); g.quadraticCurveTo(P(0.04 * s), P(0.005 * s), P(0.025 * s), P(0.05 * s));
+      g.quadraticCurveTo(0, P(0.085 * s), P(-0.025 * s), P(0.05 * s));
+      g.quadraticCurveTo(P(-0.04 * s), P(0.005 * s), 0, P(-0.085 * s));
+      g.fill();
+      g.fillStyle = "rgba(255,255,255,0.8)"; g.beginPath();
+      g.ellipse(P(-0.011 * s), P(0.032 * s), P(0.007 * s), P(0.013 * s), -0.4, 0, Math.PI * 2); g.fill();
+      g.restore();
+    };
+    drop(0.875, 0.285, 1, 0.35);   // big drop off the viewer's right temple
+    drop(0.125, 0.315, 0.72, -0.4); // smaller one off the left
+    drop(0.585, 0.155, 0.55, 0.15); // bead forming on the forehead
+    g.fillStyle = INK;
   }
-  if (base.zzz) { // three rising Z strokes at the viewer's right of the head
+  if (spec.zzz) { // three rising Z strokes at the viewer's right of the head
     g.strokeStyle = INK; g.lineWidth = lw * 0.9;
     const zed = (x: number, y: number, s: number) => line([[x, y], [x + s, y], [x, y + s], [x + s, y + s]]);
     zed(0.79, 0.3, 0.055); zed(0.845, 0.205, 0.075); zed(0.9, 0.09, 0.095);

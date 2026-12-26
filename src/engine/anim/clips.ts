@@ -1,6 +1,7 @@
 // Animation clips as keyframe data (degrees, frames at 30 fps) and a seekable evaluator.
 // Conventions: shoulderPitch 0 = arm down, 90 = forward, 180 = up; shoulderRoll 0 = against body, 90 = straight out;
 // shoulderYaw swings a raised arm sideways (+ = hand toward +X, across the body for the right arm);
+// elbowPitch + = forearm bends forward/up from the upper arm; kneePitch + = shin bends backward (heel to seat);
 // hipPitch + = leg forward; hipRoll + = leg splayed outward; headYaw + = to the left of the character;
 // headPitch + = down; torsoPitch + = lean forward (pivots at the feet: +90 = face-down, -90 = on the back);
 // torsoYaw + = whole body turns left inside its heading; torsoRoll + = side lean; rootX/Y/Z = studs offset.
@@ -48,16 +49,26 @@ clips.add("walk", {
   tracks: {
     "L.shoulderPitch": [{ f: 0, v: -30 }, { f: 10, v: 30, ease: "sine" }, { f: 20, v: -30, ease: "sine" }],
     "R.shoulderPitch": [{ f: 0, v: 30 }, { f: 10, v: -30, ease: "sine" }, { f: 20, v: 30, ease: "sine" }],
+    // elbows carry a soft bend, deeper as the arm swings forward, opening as it swings back
+    "L.elbowPitch": [{ f: 0, v: 16 }, { f: 10, v: 40, ease: "sine" }, { f: 20, v: 16, ease: "sine" }],
+    "R.elbowPitch": [{ f: 0, v: 40 }, { f: 10, v: 16, ease: "sine" }, { f: 20, v: 40, ease: "sine" }],
     "L.hipPitch": [{ f: 0, v: 35 }, { f: 10, v: -35, ease: "sine" }, { f: 20, v: 35, ease: "sine" }],
     "R.hipPitch": [{ f: 0, v: -35 }, { f: 10, v: 35, ease: "sine" }, { f: 20, v: -35, ease: "sine" }],
+    // knees: near-straight at heel strike, a small give through stance, folding as the leg swings through
+    "L.kneePitch": [{ f: 0, v: 6 }, { f: 5, v: 14, ease: "sine" }, { f: 10, v: 30, ease: "sine" }, { f: 15, v: 60, ease: "sine" }, { f: 20, v: 6, ease: "sine" }],
+    "R.kneePitch": [{ f: 0, v: 30 }, { f: 5, v: 60, ease: "sine" }, { f: 10, v: 6, ease: "sine" }, { f: 15, v: 14, ease: "sine" }, { f: 20, v: 30, ease: "sine" }],
   },
 });
 clips.add("runLeaning", {
   loop: true, period: 14,
   tracks: {
     torsoPitch: [{ f: 0, v: 28 }], ...both("shoulderPitch", [{ f: 0, v: -40 }]), headPitch: [{ f: 0, v: -25 }],
+    ...both("elbowPitch", [{ f: 0, v: 55 }]), // upper arms trail, forearms still reach forward
     "L.hipPitch": [{ f: 0, v: 55 }, { f: 7, v: -55, ease: "sine" }, { f: 14, v: 55, ease: "sine" }],
     "R.hipPitch": [{ f: 0, v: -55 }, { f: 7, v: 55, ease: "sine" }, { f: 14, v: -55, ease: "sine" }],
+    // knees fold hard in swing (heel kick), land soft, then fold again off the toe
+    "L.kneePitch": [{ f: 0, v: 14 }, { f: 3.5, v: 30, ease: "sine" }, { f: 7, v: 60, ease: "sine" }, { f: 10.5, v: 100, ease: "sine" }, { f: 14, v: 14, ease: "sine" }],
+    "R.kneePitch": [{ f: 0, v: 60 }, { f: 3.5, v: 100, ease: "sine" }, { f: 7, v: 14, ease: "sine" }, { f: 10.5, v: 30, ease: "sine" }, { f: 14, v: 60, ease: "sine" }],
   },
 });
 
@@ -217,8 +228,14 @@ clips.add("run", {
     "L.shoulderPitch": [K(0, 62), K(6, -48, "sine"), K(12, 62, "sine")],
     "R.shoulderPitch": [K(0, -48), K(6, 62, "sine"), K(12, -48, "sine")],
     ...both("shoulderRoll", [K(0, 9)]),
+    // elbows stay cocked like a sprinter's, closing as the hand drives forward, opening on the backswing
+    "L.elbowPitch": [K(0, 95), K(6, 70, "sine"), K(12, 95, "sine")],
+    "R.elbowPitch": [K(0, 70), K(6, 95, "sine"), K(12, 70, "sine")],
     "L.hipPitch": [K(0, -58), K(6, 68, "sine"), K(12, -58, "sine")],
     "R.hipPitch": [K(0, 68), K(6, -58, "sine"), K(12, 68, "sine")],
+    // knees: deep fold in swing, extended for the strike, giving under load, folding off the toe
+    "L.kneePitch": [K(0, 65), K(3, 115, "sine"), K(5, 40, "sine"), K(6, 16, "sine"), K(9, 30, "sine"), K(12, 65, "sine")],
+    "R.kneePitch": [K(0, 16), K(3, 30, "sine"), K(6, 65, "sine"), K(9, 115, "sine"), K(11, 40, "sine"), K(12, 16, "sine")],
     rootY: [K(0, 0.1), K(3, 0.3, "sine"), K(6, 0.1, "sine"), K(9, 0.3, "sine"), K(12, 0.1, "sine")],
   },
 });
