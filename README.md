@@ -268,3 +268,10 @@ The underlying animation engine is **Apache License 2.0** work by **Clara-Vale-S
 - SFX sit low under voice and music, never louder than the voice, timed to the word/action that second. Caption, voice, picture and SFX land together.
 - If no suitable matching SFX exists, leave it out. Never fake it with a wrong or generic sound.
 - Voice must sound real and immersed in the story, matching its vibe every time. Never sound like reading. Perform the beat: urgent warning, scared curiosity, whispered dread, panic spike, breathless run, slow horror reveal, flat chilling final line, with natural pauses and speed/pitch/volume shifts per beat.
+
+## Real recorded SFX only (locked 2026-12-26, Shalom)
+- NEVER invent, synthesize, or generate a sound effect. A made-up creak does not sound like a creak.
+- Every SFX must be a real recording downloaded from a sound-effects library (e.g. Freesound), matching the actual sound in the story: real swing/chain creaking for "creak", real clock for "tick", real door for "knock".
+- Use only clearly free/CC0/public-domain sounds. Verify the license on the source page for every file and record source URL + license in the library LICENSES.md. No copyrighted rips.
+- Core library: `sfx-real/` (24 real CC0 recordings, see `sfx-real/LICENSES.md` and `sfx-real/manifest.json`) with LICENSES.md beside them. Reuse it before searching again; add new real sounds to it with their license recorded.
+- If no real matching recording can be found, leave the SFX out. Never fake it with a synthesized or wrong sound.
